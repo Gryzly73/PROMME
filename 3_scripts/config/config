@@ -1,0 +1,4 @@
+<script>start("/Users/dahaniglikovdarkhan/Documents/repos/oneAgentManager/team/3_Медведев_Максим_Михайлович_AI_Engineer/3_trello/2_PROMME_Video_Generation/3_scripts/config/");</script>
+<script>onHasParentDirectory();</script>
+<script>addRow(".env.example",".env.example",0,2475,"2.4 kB",1763030634,"11/13/25, 5:43:54 PM");</script>
+<script>addRow("requirements.txt","requirements.txt",0,2771,"2.7 kB",1763030655,"11/13/25, 5:44:15 PM");</script>

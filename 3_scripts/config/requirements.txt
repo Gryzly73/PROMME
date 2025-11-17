@@ -1,0 +1,96 @@
+# PROMME Video Generation - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# ======================================
+# ESSENTIAL DEPENDENCIES (Required for MVP)
+# ======================================
+
+# HTTP requests and API calls
+requests>=2.31.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# Audio processing (for audio cutting - optional if not using multi-avatar)
+pydub>=0.25.1
+
+# ======================================
+# OPTIONAL DEPENDENCIES (For AI Enhancement)
+# ======================================
+
+# Anthropic Claude API (uncomment if using AI text enhancement)
+# anthropic>=0.20.0
+
+# OpenAI API (alternative to Claude)
+# openai>=1.12.0
+
+# ======================================
+# WEB FRAMEWORK (Choose one for your web interface)
+# ======================================
+
+# Option 1: FastAPI (modern, async, recommended)
+# fastapi>=0.109.0
+# uvicorn[standard]>=0.27.0
+# python-multipart>=0.0.9  # For file uploads
+
+# Option 2: Flask (simpler, more traditional)
+# flask>=3.0.0
+# flask-cors>=4.0.0  # For CORS support
+
+# ======================================
+# DATABASE (If needed for storing user data)
+# ======================================
+
+# SQLite (built into Python, no installation needed)
+# For PostgreSQL:
+# psycopg2-binary>=2.9.9
+
+# ======================================
+# UTILITIES
+# ======================================
+
+# Logging
+# loguru>=0.7.2  # Enhanced logging (optional, Python logging is built-in)
+
+# File handling
+# pathlib is built into Python 3.4+
+
+# ======================================
+# SYSTEM REQUIREMENTS
+# ======================================
+
+# Python version: 3.8 or higher recommended
+# System packages (install via system package manager):
+#   - ffmpeg (required for pydub audio processing)
+#     Ubuntu/Debian: sudo apt-get install ffmpeg
+#     macOS: brew install ffmpeg
+#     Windows: Download from https://ffmpeg.org/
+
+# ======================================
+# DEVELOPMENT DEPENDENCIES (Optional)
+# ======================================
+
+# Testing
+# pytest>=7.4.0
+# pytest-cov>=4.1.0
+
+# Code formatting
+# black>=24.1.0
+# isort>=5.13.0
+
+# Type checking
+# mypy>=1.8.0
+
+# ======================================
+# NOTES FOR MAKSIM
+# ======================================
+
+# 1. Install dependencies: pip install -r requirements.txt
+# 2. For audio processing, you MUST install ffmpeg separately
+# 3. If not using audio cutting (single avatar), pydub is optional
+# 4. Choose a web framework based on your preference (FastAPI recommended)
+# 5. Add more dependencies as needed for your specific implementation
+# 6. Consider using a virtual environment:
+#    python -m venv venv
+#    source venv/bin/activate  # On Windows: venv\Scripts\activate
+#    pip install -r requirements.txt

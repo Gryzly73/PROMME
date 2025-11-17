@@ -1,0 +1,221 @@
+# PROMME Project - Git Ignore File
+# This file ensures sensitive data and unnecessary files are not committed to git
+
+# ======================================
+# ENVIRONMENT & CONFIGURATION FILES
+# ======================================
+# NEVER commit API keys or sensitive configuration
+.env
+.env.local
+.env.*.local
+config/.env
+3_scripts/config/.env
+*.env
+
+# Credentials file (contains API keys)
+креды.txt
+credentials.txt
+creds.txt
+*.creds
+
+# ======================================
+# PYTHON
+# ======================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# ======================================
+# IDE & EDITORS
+# ======================================
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ======================================
+# PROJECT SPECIFIC
+# ======================================
+# Generated output files
+output/
+output_videos/
+output_audio/
+temp_files/
+temp/
+*.mp3
+*.mp4
+*.wav
+*.avi
+*.mov
+
+# Audio/video parts (from audio_cutter)
+parts_*/
+*_parts/
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Database files (if using SQLite)
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ======================================
+# ARCHIVE FILES
+# ======================================
+# Large archive files (like ffmpeg source)
+*.tar.xz
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# ======================================
+# SECRETS & KEYS
+# ======================================
+# Any file containing secrets
+*secret*
+*key*
+*.pem
+*.key
+*.cert
+*.crt
+
+# ======================================
+# MISC
+# ======================================
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath
+*.sage.py
+
+# Spyder
+.spyderproject
+.spyproject
+
+# Rope
+.ropeproject
+
+# mkdocs
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre
+.pyre/
+
+# ======================================
+# NOTES
+# ======================================
+# Files that SHOULD be committed:
+# - config/env.example (template without real keys)
+# - requirements.txt
+# - README.md
+# - All source code files (*.py)
+# - Documentation files (*.md)
+
