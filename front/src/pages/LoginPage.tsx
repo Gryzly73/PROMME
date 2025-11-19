@@ -1,0 +1,87 @@
+import { useState } from 'react'
+import { useNavigate, Link } from 'react-router-dom'
+import { useAuthStore } from '../store/authStore'
+
+export default function LoginPage() {
+  const [login, setLogin] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const { login: loginUser } = useAuthStore()
+  const navigate = useNavigate()
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    setError('')
+
+    if (!login.trim() || !password.trim()) {
+      setError('Заполните все поля')
+      return
+    }
+
+    if (loginUser(login, password)) {
+      navigate('/dashboard')
+    } else {
+      setError('Неверный логин или пароль')
+    }
+  }
+
+  return (
+    <div className="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
+      <div className="mb-4 flex justify-end">
+        <Link
+          to="/"
+          className="btn-secondary text-sm"
+        >
+          Вернуться в основное меню
+        </Link>
+      </div>
+      <h2 className="text-2xl font-bold mb-6 text-center">Вход</h2>
+      
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label htmlFor="login" className="block text-sm font-medium text-gray-700 mb-1">
+            Логин (email)
+          </label>
+          <input
+            id="login"
+            type="text"
+            value={login}
+            onChange={(e) => setLogin(e.target.value)}
+            className="input-field"
+            placeholder="Введите логин"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+            Пароль
+          </label>
+          <input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="input-field"
+            placeholder="Введите пароль"
+          />
+        </div>
+
+        {error && (
+          <div className="text-red-600 text-sm">{error}</div>
+        )}
+
+        <button type="submit" className="btn-primary w-full">
+          Войти
+        </button>
+      </form>
+
+      <p className="mt-4 text-center text-sm text-gray-600">
+        Нет аккаунта?{' '}
+        <Link to="/register" className="text-blue-600 hover:underline">
+          Зарегистрироваться
+        </Link>
+      </p>
+    </div>
+  )
+}
+
