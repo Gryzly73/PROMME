@@ -31,7 +31,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
+    <div className="max-w-md mx-auto card">
       <div className="mb-4 flex justify-end">
         <Link
           to="/"
@@ -40,7 +40,7 @@ export default function RegisterPage() {
           Вернуться в основное меню
         </Link>
       </div>
-      <h2 className="text-2xl font-bold mb-6 text-center">Регистрация</h2>
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center text-gray-900">Регистрация</h2>
       
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
@@ -72,7 +72,7 @@ export default function RegisterPage() {
         </div>
 
         {error && (
-          <div className="text-red-600 text-sm">{error}</div>
+          <div className="text-red-600 text-sm bg-red-50 border border-red-200 p-3 rounded">{error}</div>
         )}
 
         <button type="submit" className="btn-primary w-full">
@@ -82,7 +82,7 @@ export default function RegisterPage() {
 
       <p className="mt-4 text-center text-sm text-gray-600">
         Уже есть аккаунт?{' '}
-        <Link to="/login" className="text-blue-600 hover:underline">
+        <Link to="/login" className="text-primary hover:text-primary-dark transition-colors underline">
           Войти
         </Link>
       </p>

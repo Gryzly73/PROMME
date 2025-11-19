@@ -660,19 +660,19 @@ export default function GenerateVideoPage() {
   // Режим редактирования - показываем текущее видео рядом с фото
   if (isEditMode && !isGenerating && generatedVideos.length === 0 && !showHistory) {
     return (
-      <div className="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold">Редактирование видео-визитки</h2>
-          <div className="flex space-x-2">
+      <div className="max-w-4xl mx-auto card">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Редактирование видео-визитки</h2>
+          <div className="flex flex-wrap gap-2 w-full sm:w-auto">
             <Link
               to={profile ? `/profile/${profile.public_url}` : '/dashboard'}
-              className="btn-secondary"
+              className="btn-secondary text-sm text-center flex-1 sm:flex-none"
             >
               Назад
             </Link>
             <Link
               to="/"
-              className="btn-secondary"
+              className="btn-secondary text-sm text-center flex-1 sm:flex-none"
             >
               Вернуться в основное меню
             </Link>
@@ -681,12 +681,12 @@ export default function GenerateVideoPage() {
 
         {/* Текущее видео и фото рядом */}
         {currentVideoUrl && (
-          <div className="mb-6 p-4 bg-gray-50 rounded-lg">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold">Актуальное видео и фото:</h3>
+          <div className="mb-6 p-4 bg-gray-100 border border-gray-300 rounded-lg">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+              <h3 className="text-lg font-semibold text-gray-900">Актуальное видео и фото:</h3>
               <button
                 onClick={handleDeleteCurrentVideo}
-                className="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600"
+                className="px-3 py-1 text-sm bg-red-600 text-gray-900 rounded hover:bg-red-700 transition-colors"
               >
                 Удалить видео
               </button>
@@ -705,7 +705,7 @@ export default function GenerateVideoPage() {
               </div>
               
               {/* Фото */}
-              <div className="flex-1">
+              <div className="flex-1 w-full">
                 <div className="space-y-4">
                   {/* Аватар */}
                   <div>
@@ -728,7 +728,7 @@ export default function GenerateVideoPage() {
                         <button
                           type="button"
                           onClick={removeAvatar}
-                          className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
+                          className="absolute top-2 right-2 bg-red-500 text-gray-900 rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
                         >
                           ×
                         </button>
@@ -762,7 +762,7 @@ export default function GenerateVideoPage() {
                             <button
                               type="button"
                               onClick={() => removeAdditionalPhoto(index)}
-                              className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
+                              className="absolute top-2 right-2 bg-red-500 text-gray-900 rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
                             >
                               ×
                             </button>
@@ -817,12 +817,12 @@ export default function GenerateVideoPage() {
                         <button
                           type="button"
                           onClick={() => setIsEditingDescription(true)}
-                          className="text-sm text-blue-600 hover:underline"
+                          className="text-sm text-gray-900 hover:text-gray-700 transition-colors underline"
                         >
                           Редактировать описание
                         </button>
                       </div>
-                      <div className="bg-white p-3 rounded border border-gray-200 min-h-[100px]">
+                      <div className="bg-gray-100 p-3 rounded border border-gray-300 min-h-[100px]">
                         <p className="text-gray-700 whitespace-pre-line">
                           {descriptionText || 'Описание не указано'}
                         </p>
@@ -861,9 +861,9 @@ export default function GenerateVideoPage() {
   // Показ истории генераций
   if (showHistory) {
     return (
-      <div className="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold">История генераций</h2>
+      <div className="max-w-4xl mx-auto card">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900">История генераций</h2>
           <div className="flex space-x-2">
             {profile.video_generation?.history && profile.video_generation.history.length > 0 && (
               <button
@@ -901,14 +901,14 @@ export default function GenerateVideoPage() {
         ) : (
           <div className="space-y-6">
             {[...profile.video_generation.history].reverse().map((historyItem) => (
-              <div key={historyItem.id} className="border rounded-lg p-4 bg-gray-50">
-                <div className="flex justify-between items-center mb-3">
-                  <div className="text-sm text-gray-500">
+              <div key={historyItem.id} className="border border-gray-300 rounded-lg p-4 bg-gray-100">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 gap-2">
+                  <div className="text-sm text-gray-600">
                     {new Date(historyItem.generated_at).toLocaleString('ru-RU')}
                   </div>
                   <button
                     onClick={() => handleDeleteHistoryVideo(historyItem.id)}
-                    className="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600"
+                    className="px-3 py-1 text-sm bg-red-600 text-gray-900 rounded hover:bg-red-700 transition-colors"
                     title="Удалить эту генерацию из истории"
                   >
                     Удалить
@@ -918,7 +918,7 @@ export default function GenerateVideoPage() {
                   {historyItem.generated_videos.map((video, index) => (
                     <div
                       key={video.id}
-                      className="border-2 rounded-lg p-4 transition-all border-gray-200 hover:border-gray-300"
+                      className="border-2 border-gray-300 rounded-lg p-4 transition-all hover:border-gray-600"
                     >
                       <div className="w-[240px] h-[427px] mx-auto bg-black rounded mb-2 overflow-hidden">
                         <img
@@ -929,7 +929,7 @@ export default function GenerateVideoPage() {
                       </div>
                       <button
                         onClick={() => handleSelectHistoryVideo(video.id)}
-                        className="w-full py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300"
+                        className="w-full py-2 btn-outline"
                       >
                         Выбрать это видео
                       </button>
@@ -946,21 +946,21 @@ export default function GenerateVideoPage() {
 
   // Обычный режим генерации
   return (
-    <div className="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold">
+    <div className="max-w-4xl mx-auto card">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+        <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
           {isEditMode ? 'Перегенерация видео-визитки' : 'Генерация видео-визитки'}
         </h2>
-        <div className="flex space-x-2">
+        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
           <Link
             to={profile ? `/profile/${profile.public_url}` : '/dashboard'}
-            className="btn-secondary"
+            className="btn-secondary text-sm text-center flex-1 sm:flex-none"
           >
             Назад
           </Link>
           <Link
             to="/"
-            className="btn-secondary"
+            className="btn-secondary text-sm text-center flex-1 sm:flex-none"
           >
             Вернуться в основное меню
           </Link>
@@ -989,7 +989,7 @@ export default function GenerateVideoPage() {
                 <button
                   type="button"
                   onClick={removeAvatar}
-                  className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
+                  className="absolute top-2 right-2 bg-red-500 text-gray-900 rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
                 >
                   ×
                 </button>
@@ -1022,7 +1022,7 @@ export default function GenerateVideoPage() {
                     <button
                       type="button"
                       onClick={() => removeAdditionalPhoto(index)}
-                      className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
+                      className="absolute top-2 right-2 bg-red-500 text-gray-900 rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
                     >
                       ×
                     </button>
@@ -1058,9 +1058,9 @@ export default function GenerateVideoPage() {
       {isGenerating && (
         <div className="text-center py-12">
           <div className="mb-4">
-            <div className="w-full bg-gray-200 rounded-full h-4">
+            <div className="w-full bg-gray-100 rounded-full h-4 border border-gray-300">
               <div
-                className="bg-blue-600 h-4 rounded-full transition-all duration-300"
+                className="bg-white h-4 rounded-full transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -1072,7 +1072,7 @@ export default function GenerateVideoPage() {
       {!isGenerating && generatedVideos.length > 0 && (
         <div>
           {hasNewGeneratedVideos && (
-            <h3 className="text-xl font-semibold mb-4">
+            <h3 className="text-xl md:text-2xl font-semibold mb-4 text-gray-900">
               {isEditMode ? 'Новые варианты видео:' : 'Выберите одно из 3 вариантов видео:'}
             </h3>
           )}
@@ -1084,8 +1084,8 @@ export default function GenerateVideoPage() {
                 key={video.id}
                 className={`border-2 rounded-lg p-4 cursor-pointer transition-all ${
                   video.selected
-                    ? 'border-blue-600 bg-blue-50'
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? 'border-white bg-gray-100'
+                    : 'border-gray-300 hover:border-gray-600'
                 }`}
                 onClick={() => handleSelectVideo(video.id)}
               >
@@ -1097,7 +1097,7 @@ export default function GenerateVideoPage() {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <span className="text-white text-sm">
+                    <span className="text-gray-900 text-sm">
                       Видео {index + 1}
                     </span>
                   )}
@@ -1107,10 +1107,10 @@ export default function GenerateVideoPage() {
                     e.stopPropagation()
                     handleSelectVideo(video.id)
                   }}
-                  className={`w-full py-2 rounded ${
+                  className={`w-full py-2 rounded transition-colors ${
                     video.selected
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-200 text-gray-700'
+                      ? 'bg-white text-black'
+                      : 'btn-outline'
                   }`}
                 >
                   {video.selected ? 'Выбрано' : 'Выбрать'}
@@ -1145,8 +1145,8 @@ export default function GenerateVideoPage() {
 
           {/* В режиме редактирования показываем фото и описание внизу */}
           {isEditMode && (
-            <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-              <h3 className="text-lg font-semibold mb-4">Фото и описание для видео:</h3>
+            <div className="mt-6 p-4 bg-gray-100 border border-gray-300 rounded-lg">
+              <h3 className="text-lg font-semibold mb-4 text-gray-900">Фото и описание для видео:</h3>
               
               <div className="space-y-4">
                 {/* Аватар */}
@@ -1170,7 +1170,7 @@ export default function GenerateVideoPage() {
                       <button
                         type="button"
                         onClick={removeAvatar}
-                        className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
+                        className="absolute top-2 right-2 bg-red-500 text-gray-900 rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
                       >
                         ×
                       </button>
@@ -1204,7 +1204,7 @@ export default function GenerateVideoPage() {
                           <button
                             type="button"
                             onClick={() => removeAdditionalPhoto(index)}
-                            className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
+                            className="absolute top-2 right-2 bg-red-500 text-gray-900 rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
                           >
                             ×
                           </button>
@@ -1259,12 +1259,12 @@ export default function GenerateVideoPage() {
                       <button
                         type="button"
                         onClick={() => setIsEditingDescription(true)}
-                        className="text-sm text-blue-600 hover:underline"
+                        className="text-sm text-gray-900 hover:text-gray-700 transition-colors underline"
                       >
                         Редактировать описание
                       </button>
                     </div>
-                    <div className="bg-white p-3 rounded border border-gray-200 min-h-[100px]">
+                    <div className="bg-gray-100 p-3 rounded border border-gray-300 min-h-[100px]">
                       <p className="text-gray-700 whitespace-pre-line">
                         {descriptionText || 'Описание не указано'}
                       </p>

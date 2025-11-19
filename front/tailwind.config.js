@@ -9,14 +9,19 @@ export default {
       colors: {
         // Цвета из референса https://icjob.sagirov.com/
         primary: {
-          DEFAULT: '#1e40af', // Синий (можно уточнить из референса)
-          dark: '#1e3a8a',
-          light: '#3b82f6',
+          DEFAULT: '#8B5CF6', // Фиолетовый основной
+          dark: '#7C3AED',
+          light: '#A78BFA',
         },
-        secondary: {
-          DEFAULT: '#64748b',
-          dark: '#475569',
-          light: '#94a3b8',
+        accent: {
+          DEFAULT: '#F97316', // Оранжевый акцентный
+          dark: '#EA580C',
+          light: '#FB923C',
+        },
+        gradient: {
+          from: '#F97316', // Оранжевый
+          via: '#EC4899', // Розовый
+          to: '#8B5CF6', // Фиолетовый
         },
       },
     },

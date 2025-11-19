@@ -55,22 +55,22 @@ export default function CreateProfilePage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md">
-      <div className="mb-4 flex justify-end space-x-2">
+    <div className="max-w-2xl mx-auto card">
+      <div className="mb-4 flex flex-col sm:flex-row justify-end gap-2">
         <Link
           to="/dashboard"
-          className="btn-secondary text-sm"
+          className="btn-secondary text-sm text-center"
         >
           Назад
         </Link>
         <Link
           to="/"
-          className="btn-secondary text-sm"
+          className="btn-secondary text-sm text-center"
         >
           Вернуться в основное меню
         </Link>
       </div>
-      <h2 className="text-2xl font-bold mb-6">Создать профиль</h2>
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-gray-900">Создать профиль</h2>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>

@@ -56,12 +56,12 @@ export default function ProfilesCatalogPage() {
           Вернуться в основное меню
         </Link>
       </div>
-      <h1 className="text-3xl font-bold mb-6">{profileTypeLabels[profileType]}</h1>
+      <h1 className="section-title text-left mb-6">{profileTypeLabels[profileType]}</h1>
 
       {profiles.length === 0 ? (
-        <div className="bg-white p-8 rounded-lg shadow text-center">
+        <div className="card text-center">
           <p className="text-gray-600 mb-4">Пока нет профилей с видео-визитками</p>
-          <Link to="/" className="btn-primary">
+          <Link to="/" className="btn-primary inline-block">
             На главную
           </Link>
         </div>
@@ -85,7 +85,7 @@ function ProfileCard({ profile }: { profile: Profile }) {
   return (
     <Link
       to={`/profile/${profile.public_url}`}
-      className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"
+      className="card overflow-hidden hover:border-gray-600 transition-all group block"
     >
       {/* Видео */}
       {profile.video_url && (
@@ -107,11 +107,11 @@ function ProfileCard({ profile }: { profile: Profile }) {
             <img
               src={avatarPhoto}
               alt="Аватар"
-              className="w-12 h-12 rounded-full object-cover border-2 border-gray-200 flex-shrink-0"
+                className="w-12 h-12 rounded-full object-cover border-2 border-gray-300 flex-shrink-0"
             />
           )}
           <div className="flex-1 min-w-0">
-            <h3 className="text-lg font-semibold truncate">{profile.data.name}</h3>
+            <h3 className="text-lg font-bold text-gray-900 truncate group-hover:text-primary transition-colors">{profile.data.name}</h3>
             {profession && (
               <p className="text-sm text-gray-600 truncate">{profession}</p>
             )}

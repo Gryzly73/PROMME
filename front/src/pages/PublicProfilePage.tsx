@@ -89,7 +89,7 @@ export default function PublicProfilePage() {
         </Link>
       </div>
 
-      <div className="bg-white rounded-lg shadow-md overflow-hidden">
+      <div className="card overflow-hidden">
         {/* Видео-визитка - уменьшено в 3 раза */}
         {profile.video_url ? (
           <div className="flex justify-center items-center bg-black py-4">
@@ -104,7 +104,7 @@ export default function PublicProfilePage() {
                 <div className="text-white text-center">
                   <div className="text-4xl mb-4">▶</div>
                   <p>Видео-визитка</p>
-                  <p className="text-sm text-gray-400 mt-2">
+                  <p className="text-sm text-gray-300 mt-2">
                     {profile.data.name}
                   </p>
                 </div>
@@ -112,23 +112,23 @@ export default function PublicProfilePage() {
             </div>
           </div>
         ) : (
-          <div className="flex justify-center items-center bg-gray-200 py-4">
-            <div className="w-[240px] h-[427px] bg-gray-300 rounded-lg flex items-center justify-center">
+          <div className="flex justify-center items-center bg-gray-100 border border-gray-300 py-4">
+            <div className="w-[240px] h-[427px] bg-gray-200 rounded-lg flex items-center justify-center">
               <p className="text-gray-500">Видео не сгенерировано</p>
             </div>
           </div>
         )}
 
         {/* Текстовое описание */}
-        <div className="p-8">
-          <div className="flex items-center justify-between mb-4">
+        <div className="p-6 md:p-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-4">
             <div>
-              <h1 className="text-3xl font-bold mb-2">{profile.data.name}</h1>
-              <span className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded">
+              <h1 className="text-2xl md:text-3xl font-bold mb-2 text-gray-900">{profile.data.name}</h1>
+              <span className="px-3 py-1 bg-gray-100 border border-gray-300 text-gray-700 text-sm rounded">
                 {profileTypeLabels[profile.type]}
               </span>
             </div>
-            <button onClick={handleShare} className="btn-secondary">
+            <button onClick={handleShare} className="btn-secondary w-full sm:w-auto">
               Поделиться
             </button>
           </div>
@@ -141,22 +141,22 @@ export default function PublicProfilePage() {
 
           {/* Дополнительные поля в зависимости от типа */}
           {profile.type === 'job_seeker' && (
-            <div className="mt-6 space-y-2">
+            <div className="mt-6 space-y-2 text-gray-700">
               {(profile.data as any).profession && (
                 <p>
-                  <span className="font-semibold">Профессия:</span>{' '}
+                  <span className="font-semibold text-gray-900">Профессия:</span>{' '}
                   {(profile.data as any).profession}
                 </p>
               )}
               {(profile.data as any).experience && (
                 <p>
-                  <span className="font-semibold">Опыт:</span>{' '}
+                  <span className="font-semibold text-gray-900">Опыт:</span>{' '}
                   {(profile.data as any).experience}
                 </p>
               )}
               {(profile.data as any).skills && (
                 <p>
-                  <span className="font-semibold">Навыки:</span>{' '}
+                  <span className="font-semibold text-gray-900">Навыки:</span>{' '}
                   {(profile.data as any).skills}
                 </p>
               )}
@@ -164,16 +164,16 @@ export default function PublicProfilePage() {
           )}
 
           {profile.type === 'employer' && (
-            <div className="mt-6 space-y-2">
+            <div className="mt-6 space-y-2 text-gray-700">
               {(profile.data as any).industry && (
                 <p>
-                  <span className="font-semibold">Отрасль:</span>{' '}
+                  <span className="font-semibold text-gray-900">Отрасль:</span>{' '}
                   {(profile.data as any).industry}
                 </p>
               )}
               {(profile.data as any).employeesCount && (
                 <p>
-                  <span className="font-semibold">Сотрудников:</span>{' '}
+                  <span className="font-semibold text-gray-900">Сотрудников:</span>{' '}
                   {(profile.data as any).employeesCount}
                 </p>
               )}
@@ -181,16 +181,16 @@ export default function PublicProfilePage() {
           )}
 
           {profile.type === 'university' && (
-            <div className="mt-6 space-y-2">
+            <div className="mt-6 space-y-2 text-gray-700">
               {(profile.data as any).institutionType && (
                 <p>
-                  <span className="font-semibold">Тип:</span>{' '}
+                  <span className="font-semibold text-gray-900">Тип:</span>{' '}
                   {(profile.data as any).institutionType}
                 </p>
               )}
               {(profile.data as any).specialties && (
                 <p>
-                  <span className="font-semibold">Специальности:</span>{' '}
+                  <span className="font-semibold text-gray-900">Специальности:</span>{' '}
                   {(profile.data as any).specialties}
                 </p>
               )}

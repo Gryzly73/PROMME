@@ -44,43 +44,43 @@ export default function DashboardPage() {
 
   return (
     <div className="max-w-4xl mx-auto">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">Личный кабинет</h1>
-        <div className="flex space-x-2">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+        <h1 className="section-title text-left mb-0">Личный кабинет</h1>
+        <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
           {canCreateMore() ? (
-            <Link to="/profile/create" className="btn-primary">
+            <Link to="/profile/create" className="btn-primary text-center">
               Создать профиль
             </Link>
           ) : (
-            <span className="text-gray-500 text-sm">
+            <span className="text-gray-600 text-sm py-3 text-center sm:text-left">
               Достигнут лимит профилей (10)
             </span>
           )}
           <Link
             to="/"
-            className="btn-secondary"
+            className="btn-secondary text-center"
           >
             Вернуться в основное меню
           </Link>
         </div>
       </div>
 
-      <div className="bg-white p-4 rounded-lg shadow mb-6">
-        <p className="text-gray-600">
-          Пользователь: <span className="font-semibold">{user?.login}</span>
+      <div className="card mb-6">
+        <p className="text-gray-700">
+          Пользователь: <span className="font-semibold text-gray-900">{user?.login}</span>
         </p>
         <button
           onClick={() => setShowDeleteConfirm(!showDeleteConfirm)}
-          className="mt-2 text-sm text-red-600 hover:underline"
+          className="mt-2 text-sm text-red-600 hover:text-red-700 transition-colors"
         >
           Удалить аккаунт
         </button>
         {showDeleteConfirm && (
-          <div className="mt-2 p-3 bg-red-50 rounded">
-            <p className="text-sm text-red-800 mb-2">
+          <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+            <p className="text-sm text-red-800 mb-3">
               Это действие нельзя отменить. Все ваши профили будут удалены.
             </p>
-            <button onClick={handleDeleteAccount} className="btn-secondary bg-red-600 text-white hover:bg-red-700">
+            <button onClick={handleDeleteAccount} className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors text-sm font-medium">
               Подтвердить удаление
             </button>
           </div>
@@ -89,10 +89,10 @@ export default function DashboardPage() {
 
       <div className="space-y-4">
         {profiles.length === 0 ? (
-          <div className="bg-white p-8 rounded-lg shadow text-center">
+          <div className="card text-center">
             <p className="text-gray-600 mb-4">У вас пока нет профилей</p>
             {canCreateMore() && (
-              <Link to="/profile/create" className="btn-primary">
+              <Link to="/profile/create" className="btn-primary inline-block">
                 Создать первый профиль
               </Link>
             )}
@@ -121,28 +121,28 @@ function ProfileCard({ profile, onDelete }: { profile: Profile; onDelete: () => 
     : null
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow">
-      <div className="flex justify-between items-start">
-        <div className="flex-1 flex items-start space-x-4">
+    <div className="card">
+      <div className="flex flex-col md:flex-row justify-between items-start gap-4">
+        <div className="flex-1 flex items-start space-x-4 w-full">
           {/* Аватар */}
           {avatarPhoto ? (
             <div className="flex-shrink-0">
               <img
                 src={avatarPhoto}
                 alt="Аватар"
-                className="w-16 h-16 rounded-full object-cover border-2 border-gray-200"
+                className="w-16 h-16 rounded-full object-cover border-2 border-gray-300"
               />
             </div>
           ) : (
-            <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center">
+            <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gray-200 border-2 border-gray-300 flex items-center justify-center">
               <span className="text-gray-400 text-2xl">👤</span>
             </div>
           )}
           
-          <div className="flex-1">
-            <div className="flex items-center space-x-3 mb-2">
-              <h3 className="text-xl font-semibold">{profile.data.name}</h3>
-              <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <h3 className="text-xl font-bold text-gray-900">{profile.data.name}</h3>
+              <span className="px-2 py-1 bg-gray-100 border border-gray-300 text-gray-700 text-xs rounded">
                 {profileTypeLabels[profile.type]}
               </span>
             </div>
@@ -161,24 +161,24 @@ function ProfileCard({ profile, onDelete }: { profile: Profile; onDelete: () => 
             
             {/* Статус видео */}
             {profile.video_url && (
-              <span className="inline-block px-2 py-1 bg-green-100 text-green-800 text-xs rounded">
+              <span className="inline-block px-2 py-1 bg-green-100 border border-green-300 text-green-700 text-xs rounded">
                 Видео готово
               </span>
             )}
           </div>
         </div>
         
-        <div className="flex space-x-2 ml-4">
+        <div className="flex flex-wrap gap-2 w-full md:w-auto">
           <Link
             to={`/profile/${profile.id}/edit`}
-            className="btn-secondary text-sm"
+            className="btn-outline text-sm flex-1 md:flex-none text-center"
           >
             Редактировать
           </Link>
           {!profile.video_url ? (
             <Link
               to={`/profile/${profile.id}/generate`}
-              className="btn-primary text-sm"
+              className="btn-primary text-sm flex-1 md:flex-none text-center"
             >
               Генерировать видео
             </Link>
@@ -186,13 +186,13 @@ function ProfileCard({ profile, onDelete }: { profile: Profile; onDelete: () => 
             <>
               <Link
                 to={`/profile/${profile.id}/generate`}
-                className="btn-secondary text-sm"
+                className="btn-outline text-sm flex-1 md:flex-none text-center"
               >
                 Редактировать видео
               </Link>
               <Link
                 to={`/profile/${profile.public_url}`}
-                className="btn-primary text-sm"
+                className="btn-primary text-sm flex-1 md:flex-none text-center"
               >
                 Просмотр
               </Link>
@@ -200,7 +200,7 @@ function ProfileCard({ profile, onDelete }: { profile: Profile; onDelete: () => 
           )}
           <button
             onClick={onDelete}
-            className="px-3 py-1 text-sm text-red-600 hover:bg-red-50 rounded"
+            className="px-3 py-2 text-sm text-red-600 hover:text-red-700 hover:bg-red-50 rounded transition-colors"
           >
             Удалить
           </button>

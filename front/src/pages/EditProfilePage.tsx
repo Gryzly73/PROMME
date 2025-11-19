@@ -67,7 +67,7 @@ export default function EditProfilePage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md">
+    <div className="max-w-2xl mx-auto card">
       <div className="mb-4 flex justify-end space-x-2">
         <Link
           to="/dashboard"
@@ -82,7 +82,7 @@ export default function EditProfilePage() {
           Вернуться в основное меню
         </Link>
       </div>
-      <h2 className="text-2xl font-bold mb-6">Редактировать профиль</h2>
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-gray-900">Редактировать профиль</h2>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {profile.type === 'job_seeker' && (
