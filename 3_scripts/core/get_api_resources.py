@@ -75,12 +75,29 @@ def get_elevenlabs_voices(api_key: str) -> List[Dict]:
     url = "https://api.elevenlabs.io/v1/voices"
     headers = {
         "Accept": "application/json",
-        "xi-api-key": api_key
+        "xi-api-key": api_key,
+        "User-Agent": "PROMME-Video-Generator/1.0",
+        # Явно указываем язык, соответствующий региону IP (Netherlands)
+        # Это помогает избежать несоответствия между IP и языковыми настройками
+        "Accept-Language": "nl-NL,nl;q=0.9,en;q=0.8"
     }
     
     try:
         logger.info("Fetching voices from ElevenLabs API...")
         response = requests.get(url, headers=headers, timeout=30)
+        
+        # Проверяем статус код перед парсингом JSON
+        if response.status_code == 403:
+            # Проверяем, не перенаправляет ли нас на страницу помощи
+            if "help.elevenlabs.io" in response.url or "challenge" in response.text.lower():
+                logger.error("403 Forbidden: API key may be invalid or blocked by Cloudflare")
+                logger.error("Possible causes:")
+                logger.error("  1. Invalid or expired API key")
+                logger.error("  2. API key doesn't have access to voices endpoint")
+                logger.error("  3. Cloudflare protection blocking the request")
+                logger.error("  4. Try using the web interface: https://elevenlabs.io/")
+                return []
+        
         response.raise_for_status()
         
         data = response.json()
@@ -175,10 +192,11 @@ def get_heygen_avatars(api_key: str) -> List[Dict]:
         return []
     
     # HeyGen API endpoint for listing avatars
-    # Note: This endpoint may need to be verified with HeyGen documentation
-    url = "https://api.heygen.com/v1/avatar.list"
+    # Правильный endpoint: v2/avatars (v1/avatar.list возвращает 403)
+    url = "https://api.heygen.com/v2/avatars"
     headers = {
         "X-Api-Key": api_key,
+        "Accept": "application/json",
         "Content-Type": "application/json"
     }
     
@@ -189,11 +207,16 @@ def get_heygen_avatars(api_key: str) -> List[Dict]:
         
         data = response.json()
         
-        # HeyGen API structure may vary - adjust based on actual response
-        if "data" in data:
-            avatars = data["data"].get("avatars", []) if isinstance(data["data"], dict) else data["data"]
+        # HeyGen API v2/avatars возвращает список напрямую
+        # Структура: [{"avatar_id": "...", "avatar_name": "...", ...}, ...]
+        if isinstance(data, list):
+            avatars = data
+        elif "data" in data:
+            avatars = data["data"] if isinstance(data["data"], list) else data["data"].get("avatars", [])
+        elif "avatars" in data:
+            avatars = data["avatars"] if isinstance(data["avatars"], list) else []
         else:
-            avatars = data if isinstance(data, list) else []
+            avatars = []
         
         logger.info(f"Successfully retrieved {len(avatars)} avatars from HeyGen")
         return avatars
@@ -204,10 +227,10 @@ def get_heygen_avatars(api_key: str) -> List[Dict]:
             error_detail = f" - {http_err.response.text}"
         logger.error(f"HeyGen API request failed: {http_err}{error_detail}")
         
-        # Try alternative endpoint format
-        logger.info("Trying alternative HeyGen endpoint...")
+        # Try alternative endpoint format (fallback)
+        logger.info("Trying alternative HeyGen endpoint (v1/avatar.list)...")
         try:
-            alt_url = "https://api.heygen.com/v2/avatars"
+            alt_url = "https://api.heygen.com/v1/avatar.list"
             alt_response = requests.get(alt_url, headers=headers, timeout=30)
             alt_response.raise_for_status()
             alt_data = alt_response.json()

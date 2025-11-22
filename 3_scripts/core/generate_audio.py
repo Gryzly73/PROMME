@@ -14,6 +14,12 @@ import logging
 import requests
 from pathlib import Path
 from typing import Optional
+from dotenv import load_dotenv
+
+# Загружаем .env файл (если есть)
+env_path = Path(__file__).parent.parent / "config" / ".env"
+if env_path.exists():
+    load_dotenv(env_path)
 
 # Set up logging
 logging.basicConfig(
@@ -76,7 +82,10 @@ def generate_audio_with_elevenlabs(script_text: str, output_dir: str, audio_titl
     headers = {
         "Accept": "audio/mpeg",
         "Content-Type": "application/json",
-        "xi-api-key": ELEVENLABS_API_KEY
+        "xi-api-key": ELEVENLABS_API_KEY,
+        # Явно указываем язык, соответствующий региону IP (Netherlands)
+        # Это помогает избежать несоответствия между IP и языковыми настройками
+        "Accept-Language": "nl-NL,nl;q=0.9,en;q=0.8"
     }
 
     data = {

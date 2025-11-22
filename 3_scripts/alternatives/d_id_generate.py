@@ -1,0 +1,843 @@
+"""
+Генерация видео через D-ID API
+Альтернатива HeyGen для прямой генерации из фото и аудио.
+
+D-ID поддерживает прямую генерацию без создания постоянного аватара.
+
+✅ ПОДДЕРЖКА РУССКОГО ЯЗЫКА:
+- D-ID поддерживает более 120 языков, включая русский
+- Синхронизация губ работает с русской речью
+- Рекомендуется протестировать качество для вашего случая
+
+Требования:
+1. Зарегистрируйтесь на https://studio.d-id.com
+2. Получите API ключ в Settings → API Keys
+3. Установите переменную окружение: D_ID_API_KEY=your_key
+   Или укажите ключ в файле config/.env
+
+✅ АВТОМАТИЧЕСКАЯ ЗАГРУЗКА ФАЙЛОВ (рекомендуется):
+Для автоматической загрузки файлов настройте Cloudinary (бесплатный план):
+1. Зарегистрируйтесь на https://cloudinary.com (бесплатно)
+2. Получите учетные данные из Dashboard:
+   - Cloud Name (например: dqqjgjcow)
+   - API Key
+   - API Secret
+   
+3. Установите переменные окружения (ВАРИАНТ 1 - через URL):
+   CLOUDINARY_URL=cloudinary://api_key:api_secret@cloud_name
+   
+   Пример:
+   CLOUDINARY_URL=cloudinary://123456789:abcdefghijklmnop@dqqjgjcow
+   
+   Или добавьте в config/.env:
+   CLOUDINARY_URL=cloudinary://api_key:api_secret@cloud_name
+   
+   ИЛИ (ВАРИАНТ 2 - отдельные переменные):
+   CLOUDINARY_CLOUD_NAME=your_cloud_name
+   CLOUDINARY_API_KEY=your_api_key
+   CLOUDINARY_API_SECRET=your_api_secret
+   
+   Или добавьте в config/.env:
+   CLOUDINARY_CLOUD_NAME=your_cloud_name
+   CLOUDINARY_API_KEY=your_api_key
+   CLOUDINARY_API_SECRET=your_api_secret
+
+После настройки Cloudinary скрипт будет автоматически загружать файлы!
+
+💡 Где найти Cloud Name:
+   - В Dashboard Cloudinary вверху страницы
+   - Или в URL: https://console.cloudinary.com/console/c/YOUR_CLOUD_NAME
+   - Или в CLOUDINARY_URL после символа @
+"""
+
+import requests
+import json
+import sys
+import os
+import time
+from pathlib import Path
+
+# Попытка загрузить API ключ из .env файла
+try:
+    from dotenv import load_dotenv
+    env_path = Path(__file__).parent.parent / "config" / ".env"
+    if env_path.exists():
+        load_dotenv(env_path)
+        print(f"✅ .env файл загружен: {env_path}")
+    else:
+        print(f"⚠️  .env файл не найден: {env_path}")
+        # Пробуем альтернативные пути
+        alt_paths = [
+            Path(__file__).parent.parent.parent / "config" / ".env",
+            Path(__file__).parent / ".env",
+            Path.cwd() / "config" / ".env",
+        ]
+        for alt_path in alt_paths:
+            if alt_path.exists():
+                load_dotenv(alt_path)
+                print(f"✅ .env файл найден по альтернативному пути: {alt_path}")
+                break
+except Exception as e:
+    print(f"⚠️  Ошибка при загрузке .env: {e}")
+
+D_ID_API_KEY = os.environ.get("D_ID_API_KEY")
+D_ID_BASE = "https://api.d-id.com"
+
+# Cloudinary API (опционально, для автоматической загрузки)
+# Можно использовать либо CLOUDINARY_URL, либо отдельные переменные
+CLOUDINARY_URL = os.environ.get("CLOUDINARY_URL")
+CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME")
+CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY")
+CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET")
+
+# Если указан CLOUDINARY_URL, извлекаем из него значения
+if CLOUDINARY_URL and not all([CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET]):
+    # Формат: cloudinary://api_key:api_secret@cloud_name
+    try:
+        original_url = CLOUDINARY_URL
+        
+        # ИСПРАВЛЕНИЕ: Убираем двойной префикс CLOUDINARY_URL=
+        # Если в строке есть "CLOUDINARY_URL=", извлекаем только значение после последнего =
+        if "CLOUDINARY_URL=" in CLOUDINARY_URL:
+            print(f"⚠️  Обнаружен двойной префикс CLOUDINARY_URL= в .env файле")
+            print(f"   Исходное значение: {CLOUDINARY_URL[:80]}...")
+            # Находим последнее вхождение "CLOUDINARY_URL=" и берем все после него
+            last_index = CLOUDINARY_URL.rfind("CLOUDINARY_URL=")
+            if last_index != -1:
+                CLOUDINARY_URL = CLOUDINARY_URL[last_index + len("CLOUDINARY_URL="):].strip()
+                print(f"   Исправленное значение: {CLOUDINARY_URL[:80]}...")
+        
+        # Также проверяем, если есть просто "=" в начале (без cloudinary://)
+        if "=" in CLOUDINARY_URL and not CLOUDINARY_URL.startswith("cloudinary://"):
+            # Берем последнюю часть после всех =
+            parts = CLOUDINARY_URL.split("=")
+            if len(parts) > 1:
+                CLOUDINARY_URL = parts[-1].strip()
+                print(f"   Дополнительная очистка: {CLOUDINARY_URL[:80]}...")
+        
+        # Проверяем, что Cloud Name не содержит "CLOUDINARY_URL="
+        if CLOUDINARY_CLOUD_NAME and ("CLOUDINARY_URL=" in CLOUDINARY_CLOUD_NAME or "=" in CLOUDINARY_CLOUD_NAME):
+            print(f"⚠️  Cloud Name содержит неправильные символы - исправляем...")
+            print(f"   Исходное значение: {CLOUDINARY_CLOUD_NAME}")
+            # Извлекаем только cloud_name (после @ или после последнего =)
+            if "@" in CLOUDINARY_CLOUD_NAME:
+                CLOUDINARY_CLOUD_NAME = CLOUDINARY_CLOUD_NAME.split("@")[-1].strip()
+            elif "=" in CLOUDINARY_CLOUD_NAME:
+                # Берем последнюю часть после всех =
+                parts = CLOUDINARY_CLOUD_NAME.split("=")
+                CLOUDINARY_CLOUD_NAME = parts[-1].strip()
+            print(f"   Исправленное значение: {CLOUDINARY_CLOUD_NAME}")
+        
+        if CLOUDINARY_URL.startswith("cloudinary://"):
+            # Убираем префикс cloudinary://
+            url_part = CLOUDINARY_URL.replace("cloudinary://", "").strip()
+            # Разделяем на части: api_key:api_secret@cloud_name
+            if "@" in url_part:
+                credentials, cloud_name = url_part.split("@", 1)
+                if ":" in credentials:
+                    api_key, api_secret = credentials.split(":", 1)
+                    CLOUDINARY_CLOUD_NAME = cloud_name.strip()
+                    CLOUDINARY_API_KEY = api_key.strip()
+                    CLOUDINARY_API_SECRET = api_secret.strip()
+                    print(f"✅ Cloudinary credentials успешно извлечены!")
+                    print(f"   Cloud Name: {CLOUDINARY_CLOUD_NAME}")
+                    print(f"   API Key: {CLOUDINARY_API_KEY[:10]}...")
+                else:
+                    print(f"⚠️  CLOUDINARY_URL не содержит ':' для разделения API Key и Secret")
+            else:
+                print(f"⚠️  CLOUDINARY_URL не содержит '@' для разделения credentials и cloud_name")
+        else:
+            print(f"⚠️  CLOUDINARY_URL не начинается с 'cloudinary://'")
+            print(f"   Текущее значение: {CLOUDINARY_URL[:100]}")
+            print(f"   Ожидаемый формат: cloudinary://api_key:api_secret@cloud_name")
+    except Exception as e:
+        print(f"⚠️  Ошибка при парсинге CLOUDINARY_URL: {e}")
+        import traceback
+        print(traceback.format_exc()[:300])
+
+# Отладочная информация
+if CLOUDINARY_CLOUD_NAME or CLOUDINARY_API_KEY or CLOUDINARY_API_SECRET or CLOUDINARY_URL:
+    print(f"\n📋 Cloudinary настройки:")
+    print(f"   CLOUDINARY_URL: {CLOUDINARY_URL[:80] + '...' if CLOUDINARY_URL and len(CLOUDINARY_URL) > 80 else CLOUDINARY_URL or 'НЕ УСТАНОВЛЕН'}")
+    print(f"   Cloud Name: {CLOUDINARY_CLOUD_NAME or 'НЕ УСТАНОВЛЕН'}")
+    print(f"   API Key: {'УСТАНОВЛЕН' if CLOUDINARY_API_KEY else 'НЕ УСТАНОВЛЕН'}")
+    print(f"   API Secret: {'УСТАНОВЛЕН' if CLOUDINARY_API_SECRET else 'НЕ УСТАНОВЛЕН'}")
+    
+    # Проверяем, что Cloud Name не содержит неправильные символы
+    if CLOUDINARY_CLOUD_NAME and ("=" in CLOUDINARY_CLOUD_NAME or "CLOUDINARY_URL" in CLOUDINARY_CLOUD_NAME):
+        print(f"\n   ❌ ОШИБКА: Cloud Name содержит неправильные символы!")
+        print(f"   Текущее значение: {CLOUDINARY_CLOUD_NAME}")
+        print(f"   Это означает, что в .env файле неправильный формат.")
+        print(f"   Проверьте файл: 3_scripts/config/.env")
+        print(f"   Должно быть: CLOUDINARY_URL=cloudinary://api_key:api_secret@cloud_name")
+        print(f"   Или отдельно:")
+        print(f"   CLOUDINARY_CLOUD_NAME=cloud_name")
+        print(f"   CLOUDINARY_API_KEY=api_key")
+        print(f"   CLOUDINARY_API_SECRET=api_secret")
+    
+    if not all([CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET]):
+        print(f"   ⚠️  Не все параметры Cloudinary установлены!")
+
+
+def upload_audio_to_temp_hosting(file_path: str) -> str:
+    """Загружает аудио файл на временный хостинг и возвращает URL."""
+    # Варианты для аудио:
+    # 1. Transfer.sh - простой файловый хостинг
+    # 2. File.io - временный хостинг
+    # 3. 0x0.st - простой файловый хостинг
+    
+    print(f"   Пробуем загрузить аудио на временный хостинг...")
+    
+    # Вариант 1: Transfer.sh (простой, без API ключа)
+    try:
+        print(f"   Пробуем transfer.sh...")
+        with open(file_path, "rb") as f:
+            file_data = f.read()
+            resp = requests.put(
+                f"https://transfer.sh/{os.path.basename(file_path)}",
+                data=file_data,
+                headers={"Max-Downloads": "1", "Max-Days": "7"},
+                timeout=30
+            )
+        
+        if resp.status_code == 200:
+            url = resp.text.strip()
+            print(f"✅ Загружено на transfer.sh: {url}")
+            return url
+    except Exception as e:
+        print(f"   ⚠️  transfer.sh не сработал: {e}")
+    
+    # Вариант 2: 0x0.st
+    try:
+        print(f"   Пробуем 0x0.st...")
+        with open(file_path, "rb") as f:
+            files = {"file": (os.path.basename(file_path), f, "audio/mpeg")}
+            resp = requests.post("https://0x0.st", files=files, timeout=30)
+        
+        if resp.status_code == 200:
+            url = resp.text.strip()
+            if url.startswith("http"):
+                print(f"✅ Загружено на 0x0.st: {url}")
+                return url
+    except Exception as e:
+        print(f"   ⚠️  0x0.st не сработал: {e}")
+    
+    # Вариант 3: File.io
+    try:
+        print(f"   Пробуем file.io...")
+        with open(file_path, "rb") as f:
+            files = {"file": f}
+            resp = requests.post("https://file.io", files=files, timeout=30)
+        
+        if resp.status_code == 200:
+            result = resp.json()
+            if result.get("success") and result.get("link"):
+                url = result["link"]
+                print(f"✅ Загружено на file.io: {url}")
+                return url
+    except Exception as e:
+        print(f"   ⚠️  file.io не сработал: {e}")
+    
+    return None
+
+
+def upload_to_cloudinary(file_path: str) -> str:
+    """Загружает файл на Cloudinary и возвращает URL."""
+    if not all([CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET]):
+        return None
+    
+    try:
+        import hashlib
+        
+        # Cloudinary использует подпись для безопасности
+        timestamp = str(int(time.time()))
+        
+        # Определяем тип ресурса
+        is_image = file_path.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
+        resource_type = "image" if is_image else "raw"  # raw для аудио
+        
+        # Формируем строку для подписи (только timestamp для простой загрузки)
+        signature_string = f"timestamp={timestamp}{CLOUDINARY_API_SECRET}"
+        signature = hashlib.sha1(signature_string.encode()).hexdigest()
+        
+        # Загружаем файл
+        upload_url = f"https://api.cloudinary.com/v1_1/{CLOUDINARY_CLOUD_NAME}/{resource_type}/upload"
+        
+        with open(file_path, "rb") as f:
+            files = {"file": (os.path.basename(file_path), f)}
+            data = {
+                "api_key": CLOUDINARY_API_KEY,
+                "timestamp": timestamp,
+                "signature": signature,
+            }
+            
+            print(f"   Загружаем на Cloudinary...")
+            resp = requests.post(upload_url, files=files, data=data, timeout=30)
+        
+        if resp.status_code == 200:
+            result = resp.json()
+            if "secure_url" in result:
+                url = result["secure_url"]
+                print(f"✅ Загружено на Cloudinary: {url[:60]}...")
+                return url
+            elif "url" in result:
+                url = result["url"]
+                print(f"✅ Загружено на Cloudinary: {url[:60]}...")
+                return url
+        else:
+            print(f"   ⚠️  Cloudinary вернул ошибку {resp.status_code}: {resp.text[:200]}")
+    except Exception as e:
+        print(f"   ⚠️  Cloudinary не сработал: {str(e)[:200]}")
+    
+    return None
+
+
+def upload_to_imgur(file_path: str) -> str:
+    """Загружает файл на Imgur и возвращает URL."""
+    # Imgur API для загрузки изображений (бесплатно, без регистрации для небольших файлов)
+    # Для аудио нужно использовать другой сервис
+    
+    is_image = file_path.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
+    
+    if not is_image:
+        # Для аудио Imgur не подходит, используем data URL или другой сервис
+        return None
+    
+    try:
+        import base64
+        url = "https://api.imgur.com/3/image"
+        
+        # Проверяем размер файла (Imgur ограничение ~10MB для бесплатного аккаунта)
+        file_size = os.path.getsize(file_path)
+        if file_size > 10 * 1024 * 1024:  # 10MB
+            print(f"   ⚠️  Файл слишком большой для Imgur ({file_size / 1024 / 1024:.1f}MB)")
+            return None
+        
+        with open(file_path, "rb") as f:
+            file_data = f.read()
+            base64_data = base64.b64encode(file_data).decode('utf-8')
+        
+        headers = {
+            "Authorization": "Client-ID 546c25a59b58ad7"  # Публичный клиент ID Imgur
+        }
+        
+        payload = {
+            "image": base64_data,
+            "type": "base64"
+        }
+        
+        print(f"   Загружаем на Imgur (размер: {file_size / 1024:.1f}KB)...")
+        resp = requests.post(url, headers=headers, json=payload, timeout=30)
+        
+        if resp.status_code == 200:
+            result = resp.json()
+            if result.get("success") and "data" in result:
+                imgur_url = result["data"].get("link")
+                if imgur_url:
+                    print(f"✅ Загружено на Imgur: {imgur_url}")
+                    return imgur_url
+                else:
+                    print(f"   ⚠️  Imgur вернул успех, но URL не найден")
+                    print(f"   Response: {json.dumps(result, indent=2)[:300]}")
+        else:
+            error_text = resp.text[:300] if hasattr(resp, 'text') else str(resp.status_code)
+            print(f"   ⚠️  Imgur вернул ошибку {resp.status_code}: {error_text}")
+            
+    except requests.exceptions.RequestException as e:
+        print(f"   ⚠️  Ошибка сети при загрузке на Imgur: {e}")
+    except Exception as e:
+        print(f"   ⚠️  Ошибка загрузки на Imgur: {e}")
+        import traceback
+        print(f"   Детали: {traceback.format_exc()[:200]}")
+    
+    return None
+
+
+def upload_image_to_alternative_hosting(file_path: str) -> str:
+    """Пробует альтернативные хостинги для изображений."""
+    # Пробуем другие сервисы для изображений
+    # Вариант 1: 0x0.st (работает и для изображений) - с User-Agent
+    try:
+        print(f"   Пробуем 0x0.st для изображения...")
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        }
+        with open(file_path, "rb") as f:
+            files = {"file": (os.path.basename(file_path), f, "image/jpeg")}
+            resp = requests.post("https://0x0.st", files=files, headers=headers, timeout=30)
+        
+        if resp.status_code == 200:
+            url = resp.text.strip()
+            if url.startswith("http"):
+                print(f"✅ Загружено на 0x0.st: {url}")
+                return url
+            else:
+                print(f"   ⚠️  0x0.st вернул неожиданный ответ: {url[:100]}")
+        else:
+            print(f"   ⚠️  0x0.st вернул ошибку {resp.status_code}: {resp.text[:200]}")
+    except requests.exceptions.SSLError as e:
+        print(f"   ⚠️  0x0.st SSL ошибка: {str(e)[:100]}")
+    except Exception as e:
+        print(f"   ⚠️  0x0.st не сработал: {str(e)[:200]}")
+    
+    # Вариант 2: File.io
+    try:
+        print(f"   Пробуем file.io для изображения...")
+        with open(file_path, "rb") as f:
+            files = {"file": (os.path.basename(file_path), f, "image/jpeg")}
+            resp = requests.post("https://file.io", files=files, timeout=30)
+        
+        if resp.status_code == 200:
+            try:
+                result = resp.json()
+                if result.get("success") and result.get("link"):
+                    url = result["link"]
+                    print(f"✅ Загружено на file.io: {url}")
+                    return url
+                else:
+                    print(f"   ⚠️  file.io вернул ошибку: {result}")
+            except json.JSONDecodeError:
+                print(f"   ⚠️  file.io вернул не JSON ответ: {resp.text[:200]}")
+        else:
+            print(f"   ⚠️  file.io вернул ошибку {resp.status_code}: {resp.text[:200]}")
+    except Exception as e:
+        print(f"   ⚠️  file.io не сработал: {str(e)[:200]}")
+    
+    # Вариант 3: Catbox.moe (простой хостинг файлов)
+    try:
+        print(f"   Пробуем catbox.moe для изображения...")
+        with open(file_path, "rb") as f:
+            files = {"fileToUpload": (os.path.basename(file_path), f, "image/jpeg")}
+            data = {"reqtype": "fileupload"}
+            resp = requests.post("https://catbox.moe/api.php", files=files, data=data, timeout=30)
+        
+        if resp.status_code == 200:
+            url = resp.text.strip()
+            if url.startswith("http"):
+                print(f"✅ Загружено на catbox.moe: {url}")
+                return url
+            else:
+                print(f"   ⚠️  catbox.moe вернул неожиданный ответ: {url[:100]}")
+    except Exception as e:
+        print(f"   ⚠️  catbox.moe не сработал: {str(e)[:200]}")
+    
+    # Вариант 3: Transfer.sh (с обработкой SSL ошибок)
+    try:
+        print(f"   Пробуем transfer.sh для изображения...")
+        with open(file_path, "rb") as f:
+            file_data = f.read()
+            # Пробуем без SSL верификации, если есть проблемы
+            resp = requests.put(
+                f"https://transfer.sh/{os.path.basename(file_path)}",
+                data=file_data,
+                headers={"Max-Downloads": "1", "Max-Days": "7"},
+                timeout=30,
+                verify=False  # Отключаем SSL верификацию для transfer.sh
+            )
+        
+        if resp.status_code == 200:
+            url = resp.text.strip()
+            print(f"✅ Загружено на transfer.sh: {url}")
+            return url
+    except requests.exceptions.SSLError:
+        # Если SSL не работает, пробуем HTTP вместо HTTPS
+        try:
+            print(f"   Пробуем transfer.sh через HTTP...")
+            with open(file_path, "rb") as f:
+                file_data = f.read()
+                resp = requests.put(
+                    f"http://transfer.sh/{os.path.basename(file_path)}",
+                    data=file_data,
+                    headers={"Max-Downloads": "1", "Max-Days": "7"},
+                    timeout=30
+                )
+            
+            if resp.status_code == 200:
+                url = resp.text.strip()
+                print(f"✅ Загружено на transfer.sh (HTTP): {url}")
+                return url
+        except Exception as e:
+            print(f"   ⚠️  transfer.sh (HTTP) не сработал: {str(e)[:200]}")
+    except Exception as e:
+        print(f"   ⚠️  transfer.sh не сработал: {str(e)[:200]}")
+    
+    return None
+
+
+def upload_to_temp_hosting(file_path: str) -> str:
+    """Загружает файл на временный хостинг и возвращает URL."""
+    is_image = file_path.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
+    
+    print(f"📤 Загружаем файл на временный хостинг...")
+    
+    # ПРИОРИТЕТ 1: Cloudinary (если настроен) - самый надежный
+    cloudinary_url = upload_to_cloudinary(file_path)
+    if cloudinary_url:
+        return cloudinary_url
+    
+    # ПРИОРИТЕТ 2: Для изображений пробуем Imgur, затем альтернативы
+    if is_image:
+        imgur_url = upload_to_imgur(file_path)
+        if imgur_url:
+            return imgur_url
+        
+        # Если Imgur не сработал, пробуем альтернативы
+        alt_url = upload_image_to_alternative_hosting(file_path)
+        if alt_url:
+            return alt_url
+    
+    # Для аудио пробуем временные хостинги
+    if not is_image:
+        audio_url = upload_audio_to_temp_hosting(file_path)
+        if audio_url:
+            return audio_url
+    
+    # Если ничего не сработало - это проблема
+    print(f"\n" + "="*70)
+    print(f"❌ АВТОМАТИЧЕСКАЯ ЗАГРУЗКА НЕ РАБОТАЕТ")
+    print(f"="*70)
+    print(f"\nВсе бесплатные хостинги блокируют автоматические загрузки.")
+    print(f"\n💡 РЕШЕНИЕ: Настройте Cloudinary для автоматической загрузки")
+    print(f"\n📋 НАСТРОЙКА CLOUDINARY (бесплатный план):")
+    print(f"\n   1️⃣  Зарегистрируйтесь на https://cloudinary.com (бесплатно)")
+    print(f"   2️⃣  Получите учетные данные из Dashboard:")
+    print(f"      - Cloud Name")
+    print(f"      - API Key")
+    print(f"      - API Secret")
+    print(f"\n   3️⃣  Установите переменные окружения:")
+    print(f"      CLOUDINARY_CLOUD_NAME=your_cloud_name")
+    print(f"      CLOUDINARY_API_KEY=your_api_key")
+    print(f"      CLOUDINARY_API_SECRET=your_api_secret")
+    print(f"\n   Или добавьте в config/.env:")
+    print(f"      CLOUDINARY_CLOUD_NAME=your_cloud_name")
+    print(f"      CLOUDINARY_API_KEY=your_api_key")
+    print(f"      CLOUDINARY_API_SECRET=your_api_secret")
+    print(f"\n   После настройки Cloudinary скрипт будет автоматически загружать файлы!")
+    print(f"\n" + "="*70)
+    print(f"\n⚠️  Альтернатива: Используйте URL напрямую")
+    print(f"   python d_id_generate.py <photo_url> <audio_url>")
+    print(f"\n" + "="*70)
+    
+    # Не падаем с ошибкой, а просто выходим с кодом 1
+    sys.exit(1)
+
+
+def upload_file_to_did(file_path: str, api_key: str) -> str:
+    """Загружает файл (фото или аудио) на временный хостинг и возвращает URL.
+    
+    D-ID API требует URL файла, а не прямую загрузку.
+    Загружаем файл на временный хостинг (Imgur для фото, transfer.sh/0x0.st/file.io для аудио).
+    
+    Если file_path уже является URL (начинается с http:// или https://), возвращает его как есть.
+    """
+    print(f"📤 Подготовка файла для D-ID...")
+    
+    # Если это уже URL, возвращаем его
+    if file_path.startswith("http://") or file_path.startswith("https://"):
+        print(f"✅ Используем предоставленный URL: {file_path[:80]}...")
+        return file_path
+    
+    # Загружаем файл на временный хостинг и получаем публичный URL
+    file_url = upload_to_temp_hosting(file_path)
+    
+    return file_url
+
+
+def generate_video_did(photo_url: str, audio_url: str, api_key: str) -> dict:
+    """Генерирует видео через D-ID API из фото и аудио."""
+    url = f"{D_ID_BASE}/talks"
+    
+    headers = {
+        "Authorization": f"Basic {api_key}",
+        "Content-Type": "application/json"
+    }
+    
+    # Проверяем, что URL не data URL (D-ID не поддерживает data URLs)
+    if photo_url.startswith("data:") or audio_url.startswith("data:"):
+        print(f"   ❌ Ошибка: D-ID не поддерживает data URLs")
+        print(f"   💡 Нужны реальные HTTP URL. Загрузите файлы на внешний хостинг.")
+        raise ValueError("D-ID требует реальные HTTP URL, а не data URLs")
+    
+    # Стандартный формат запроса D-ID
+    payload = {
+        "source_url": photo_url,
+        "script": {
+            "type": "audio",
+            "audio_url": audio_url
+        }
+    }
+    
+    print(f"🎬 Generating video with D-ID...")
+    print(f"   Photo URL: {photo_url[:80]}...")
+    print(f"   Audio URL: {audio_url[:80]}...")
+    
+    try:
+        resp = requests.post(url, headers=headers, json=payload, timeout=30)
+        resp.raise_for_status()
+        
+        result = resp.json()
+        print(f"✅ Запрос успешен!")
+        return result
+        
+    except requests.exceptions.HTTPError as e:
+        error_text = e.response.text if hasattr(e.response, 'text') else str(e)
+        print(f"\n❌ HTTP Error {e.response.status_code}: {error_text[:500]}")
+        
+        if e.response.status_code == 500:
+            print(f"\n💡 Ошибка 500 может означать:")
+            print(f"   - D-ID не поддерживает формат URL (попробуйте другой хостинг)")
+            print(f"   - Проблема на стороне сервера D-ID")
+            print(f"   - Неверный формат файла")
+        
+        raise
+    except Exception as e:
+        print(f"\n❌ Ошибка: {e}")
+        raise
+
+
+def check_video_status(talk_id: str, api_key: str, max_wait_minutes: int = 10) -> dict:
+    """Проверяет статус генерации видео."""
+    url = f"{D_ID_BASE}/talks/{talk_id}"
+    headers = {"Authorization": f"Basic {api_key}"}
+    
+    start_time = time.time()
+    max_wait_seconds = max_wait_minutes * 60
+    
+    print(f"\n⏳ Waiting for video generation (max {max_wait_minutes} minutes)...")
+    
+    while time.time() - start_time < max_wait_seconds:
+        resp = requests.get(url, headers=headers, timeout=10)
+        resp.raise_for_status()
+        result = resp.json()
+        
+        status = result.get("status", "unknown")
+        print(f"   Status: {status}")
+        
+        if status == "done":
+            print(f"✅ Video ready!")
+            return result
+        elif status == "error":
+            print(f"❌ Generation failed")
+            return result
+        
+        time.sleep(5)
+    
+    print(f"⏱️  Timeout after {max_wait_minutes} minutes")
+    return None
+
+
+def download_video(video_url: str, output_path: str = None) -> str:
+    """Скачивает видео по URL и сохраняет локально."""
+    if output_path is None:
+        # Создаем имя файла на основе текущей даты/времени
+        from datetime import datetime
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        output_path = f"video_{timestamp}.mp4"
+    
+    print(f"\n📥 Скачиваем видео...")
+    print(f"   URL: {video_url[:80]}...")
+    print(f"   Сохраняем в: {output_path}")
+    
+    try:
+        resp = requests.get(video_url, stream=True, timeout=60)
+        resp.raise_for_status()
+        
+        total_size = int(resp.headers.get('content-length', 0))
+        downloaded = 0
+        
+        with open(output_path, 'wb') as f:
+            for chunk in resp.iter_content(chunk_size=8192):
+                if chunk:
+                    f.write(chunk)
+                    downloaded += len(chunk)
+                    if total_size > 0:
+                        percent = (downloaded / total_size) * 100
+                        print(f"\r   Прогресс: {percent:.1f}% ({downloaded}/{total_size} bytes)", end='', flush=True)
+        
+        print(f"\n✅ Видео скачано: {os.path.abspath(output_path)}")
+        return output_path
+        
+    except Exception as e:
+        print(f"\n❌ Ошибка при скачивании: {e}")
+        raise
+
+
+def main():
+    if not D_ID_API_KEY:
+        print("❌ Ошибка: D_ID_API_KEY не найден")
+        print("\n💡 Решения:")
+        print("   1. Установите переменную окружения: D_ID_API_KEY=your_key")
+        print("   2. Добавьте в config/.env: D_ID_API_KEY=your_key")
+        print("   3. Получите API ключ на https://studio.d-id.com → Settings → API Keys")
+        sys.exit(1)
+    
+    if len(sys.argv) < 3:
+        print("❌ Ошибка: Укажите путь к фото и аудио файлам")
+        print("\nИспользование:")
+        print("  python d_id_generate.py <photo.jpg> <audio.mp3> [output_video.mp4]")
+        print("  python d_id_generate.py <photo_url> <audio_url> [output_video.mp4]")
+        print("\nПримеры:")
+        print("  python d_id_generate.py driver.jpg audio_driver.mp3")
+        print("  python d_id_generate.py driver.jpg audio_driver.mp3 my_video.mp4")
+        print("  python d_id_generate.py https://example.com/photo.jpg https://example.com/audio.mp3")
+        print("\nПараметры:")
+        print("  photo.jpg/photo_url  - путь к фото файлу ИЛИ URL изображения")
+        print("  audio.mp3/audio_url  - путь к аудио файлу ИЛИ URL аудио")
+        print("  output_video.mp4     - (опционально) имя файла для сохранения видео")
+        print("\n💡 Если загрузка на хостинг не работает, загрузите файлы вручную")
+        print("   и используйте их URL напрямую в качестве параметров")
+        sys.exit(1)
+    
+    photo_path = sys.argv[1]
+    audio_path = sys.argv[2]
+    
+    # Показываем текущую рабочую директорию
+    current_dir = os.getcwd()
+    print(f"📂 Текущая рабочая директория: {current_dir}")
+    print()
+    
+    # Проверяем, являются ли параметры URL
+    photo_is_url = photo_path.startswith("http://") or photo_path.startswith("https://")
+    audio_is_url = audio_path.startswith("http://") or audio_path.startswith("https://")
+    
+    if photo_is_url:
+        print(f"✅ Фото URL: {photo_path[:80]}...")
+    else:
+        # Проверяем файлы
+        photo_found = os.path.exists(photo_path)
+        
+        if not photo_found:
+            print(f"❌ Файл не найден: {photo_path}")
+            print(f"   Искали в: {os.path.abspath(photo_path)}")
+            
+            # Предлагаем возможные пути
+            script_dir = Path(__file__).parent
+            possible_locations = [
+                script_dir.parent / "heygen" / photo_path,
+                script_dir.parent.parent / photo_path,
+                Path(photo_path),  # Абсолютный путь
+            ]
+            
+            print("\n💡 Попробуйте указать полный путь или относительный от текущей директории:")
+            for loc in possible_locations:
+                if loc.exists():
+                    print(f"   ✅ Найден: {loc}")
+            print()
+            sys.exit(1)
+        
+        print(f"✅ Фото найдено: {os.path.abspath(photo_path)}")
+    
+    if audio_is_url:
+        print(f"✅ Аудио URL: {audio_path[:80]}...")
+    else:
+        audio_found = os.path.exists(audio_path)
+        
+        if not audio_found:
+            print(f"❌ Файл не найден: {audio_path}")
+            print(f"   Искали в: {os.path.abspath(audio_path)}")
+            
+            # Предлагаем возможные пути
+            script_dir = Path(__file__).parent
+            possible_locations = [
+                script_dir.parent / "heygen" / audio_path,
+                script_dir.parent.parent / audio_path,
+                Path(audio_path),  # Абсолютный путь
+            ]
+            
+            print("\n💡 Попробуйте указать полный путь или относительный от текущей директории:")
+            for loc in possible_locations:
+                if loc.exists():
+                    print(f"   ✅ Найден: {loc}")
+            print()
+            sys.exit(1)
+        
+        print(f"✅ Аудио найдено: {os.path.abspath(audio_path)}")
+    
+    print()
+    
+    print("=" * 70)
+    print("ГЕНЕРАЦИЯ ВИДЕО ЧЕРЕЗ D-ID API")
+    print("=" * 70)
+    print()
+    
+    try:
+        # Шаг 1: Загружаем фото
+        print("📸 Шаг 1: Загрузка фото...")
+        photo_url = upload_file_to_did(photo_path, D_ID_API_KEY)
+        print(f"✅ Photo uploaded: {photo_url}\n")
+        
+        # Шаг 2: Загружаем аудио
+        print("🎵 Шаг 2: Загрузка аудио...")
+        audio_url = upload_file_to_did(audio_path, D_ID_API_KEY)
+        print(f"✅ Audio uploaded: {audio_url}\n")
+        
+        # Шаг 3: Генерируем видео
+        print("🎬 Шаг 3: Генерация видео...")
+        result = generate_video_did(photo_url, audio_url, D_ID_API_KEY)
+        
+        talk_id = result.get("id")
+        if not talk_id:
+            print(f"❌ Ошибка: talk_id не найден в ответе")
+            print(f"Response: {json.dumps(result, indent=2)}")
+            sys.exit(1)
+        
+        print(f"✅ Generation started! Talk ID: {talk_id}\n")
+        
+        # Шаг 4: Ждем готовности
+        final_result = check_video_status(talk_id, D_ID_API_KEY, max_wait_minutes=10)
+        
+        if final_result and final_result.get("status") == "done":
+            # Пробуем разные возможные поля для URL видео
+            video_url = (
+                final_result.get("result_url") or 
+                final_result.get("video_url") or 
+                final_result.get("url") or
+                final_result.get("mp4") or
+                final_result.get("mp4_url")
+            )
+            
+            if video_url:
+                print("\n" + "=" * 70)
+                print("✅ ВИДЕО ГОТОВО!")
+                print("=" * 70)
+                print(f"\n🎬 Video URL: {video_url}")
+                
+                # Шаг 5: Скачиваем видео
+                try:
+                    # Можно указать имя файла через аргумент, иначе будет автоматическое
+                    output_filename = sys.argv[3] if len(sys.argv) > 3 else None
+                    downloaded_path = download_video(video_url, output_filename)
+                    
+                    print(f"\n" + "=" * 70)
+                    print(f"✅ ВИДЕО СОХРАНЕНО: {downloaded_path}")
+                    print("=" * 70)
+                except Exception as e:
+                    print(f"\n⚠️  Не удалось скачать видео автоматически: {e}")
+                    print(f"💡 Скачайте вручную:")
+                    print(f"   curl -o video.mp4 {video_url}")
+                    print(f"   или откройте в браузере: {video_url}")
+            else:
+                print("\n⚠️  Видео готово, но URL не найден")
+                print(f"Response: {json.dumps(final_result, indent=2)}")
+                print(f"\n💡 Проверьте ответ API выше - возможно URL в другом поле")
+        else:
+            print("\n❌ Видео не готово или произошла ошибка")
+            if final_result:
+                print(f"Status: {final_result.get('status')}")
+                print(f"Response: {json.dumps(final_result, indent=2)}")
+    
+    except requests.exceptions.HTTPError as e:
+        print(f"\n❌ HTTP Error: {e}")
+        if hasattr(e.response, 'text'):
+            print(f"Response: {e.response.text[:500]}")
+        sys.exit(1)
+    except Exception as e:
+        print(f"\n❌ Ошибка: {e}")
+        import traceback
+        traceback.print_exc()
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
+

@@ -1,0 +1,13 @@
+{
+  "base_url": "https://api.hedra.com",
+  "found_endpoints": [
+    {
+      "url": "https://api.hedra.com/docs",
+      "method": "GET",
+      "headers": {},
+      "status": 200,
+      "response": "\n    <!DOCTYPE html>\n    <html>\n    <head>\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\">\n    <link rel=\"shortcut icon\" href=\"https://fastapi.tiangolo.com/img/favicon.png\">\n    <title>FastAPI - Swagger UI</title>\n    </head>\n    <body>\n    <div id=\"swagger-ui\">\n    </div>\n    <script src=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js\"></script>\n    <!-- `SwaggerUIBundle` is now available on the page -->\n    <"
+    }
+  ],
+  "api_key_provided": false
+}

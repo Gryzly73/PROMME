@@ -1,0 +1,154 @@
+====================================================================================================
+БИБЛИОТЕКА РУССКИХ ГОЛОСОВ ELEVENLABS
+====================================================================================================
+Дата создания: 2025-11-21 00:33:55
+Всего голосов: 21
+====================================================================================================
+
+1. Clyde
+   Voice ID: 2EiwWnXFnvU5JabPnv8n
+   Файл: Clyde_2EiwWnXF.mp3
+   Размер: 239,953 байт
+   Пол: male
+   Описание: Great for character use-cases
+
+2. Roger
+   Voice ID: CwhRBWXzGAHq8TQ4Fs17
+   Файл: Roger_CwhRBWXz.mp3
+   Размер: 214,040 байт
+   Пол: male
+   Описание: Easy going and perfect for casual conversations.
+
+3. Sarah
+   Voice ID: EXAVITQu4vr4xnSDxMaL
+   Файл: Sarah_EXAVITQu.mp3
+   Размер: 216,129 байт
+   Пол: female
+   Описание: Young adult woman with a confident and warm, mature quality and a reassuring, professional tone.
+
+4. Laura
+   Voice ID: FGY2WhTYpPnrIDTdsKH5
+   Файл: Laura_FGY2WhTY.mp3
+   Размер: 204,845 байт
+   Пол: female
+   Описание: This young adult female voice delivers sunny enthusiasm with a quirky attitude.
+
+5. Charlie
+   Voice ID: IKne3meq5aSn9XLyUdCD
+   Файл: Charlie_IKne3meq.mp3
+   Размер: 242,043 байт
+   Пол: male
+   Описание: A young Australian male with a confident and energetic voice.
+
+6. George
+   Voice ID: JBFqnCBsd6RMkjVDRZzb
+   Файл: George_JBFqnCBs.mp3
+   Размер: 227,414 байт
+   Пол: male
+   Описание: Warm resonance that instantly captivates listeners.
+
+7. Callum
+   Voice ID: N2lVS1w4EtoT3dr4eOWO
+   Файл: Callum_N2lVS1w4.mp3
+   Размер: 256,254 байт
+   Пол: male
+   Описание: Deceptively gravelly, yet unsettling edge.
+
+8. River
+   Voice ID: SAz9YHcvj6GT2YYXdXww
+   Файл: River_SAz9YHcv.mp3
+   Размер: 201,919 байт
+   Пол: neutral
+   Описание: A relaxed, neutral voice ready for narrations or conversational projects.
+
+9. Harry
+   Voice ID: SOYHLrjzK2X1ezoPC6cr
+   Файл: Harry_SOYHLrjz.mp3
+   Размер: 211,532 байт
+   Пол: male
+   Описание: An animated warrior ready to charge forward.
+
+10. Liam
+   Voice ID: TX3LPaxmHKxFdv7VOQHJ
+   Файл: Liam_TX3LPaxm.mp3
+   Размер: 231,176 байт
+   Пол: male
+   Описание: A young adult with energy and warmth - suitable for reels and shorts.
+
+11. Alice
+   Voice ID: Xb7hH8MSUJpSbSDYk0k2
+   Файл: Alice_Xb7hH8MS.mp3
+   Размер: 238,281 байт
+   Пол: female
+   Описание: Clear and engaging, friendly woman with a British accent suitable for e-learning.
+
+12. Matilda
+   Voice ID: XrExE9yKIg1WjnnlVkGX
+   Файл: Matilda_XrExE9yK.mp3
+   Размер: 234,520 байт
+   Пол: female
+   Описание: A professional woman with a pleasing alto pitch. Suitable for many use cases.
+
+13. Will
+   Voice ID: bIHbv24MWmeRgasZH58o
+   Файл: Will_bIHbv24M.mp3
+   Размер: 193,142 байт
+   Пол: male
+   Описание: Conversational and laid back.
+
+14. Jessica
+   Voice ID: cgSgspJ2msm6clMCkdW9
+   Файл: Jessica_cgSgspJ2.mp3
+   Размер: 204,845 байт
+   Пол: female
+   Описание: Young and popular, this playful American female voice is perfect for trendy content.
+
+15. Eric
+   Voice ID: cjVigY5qzO86Huf0OWal
+   Файл: Eric_cjVigY5q.mp3
+   Размер: 225,742 байт
+   Пол: male
+   Описание: A smooth tenor pitch from a man in his 40s - perfect for agentic use cases.
+
+16. Chris
+   Voice ID: iP95p4xoKVk53GoZ742B
+   Файл: Chris_iP95p4xo.mp3
+   Размер: 226,578 байт
+   Пол: male
+   Описание: Natural and real, this down-to-earth voice is great across many use-cases.
+
+17. Brian
+   Voice ID: nPczCjzI2devNBz1zQrb
+   Файл: Brian_nPczCjzI.mp3
+   Размер: 221,145 байт
+   Пол: male
+   Описание: Middle-aged man with a resonant and comforting tone. Great for narrations and advertisements.
+
+18. Daniel
+   Voice ID: onwK4e9ZLuTAKqWW03F9
+   Файл: Daniel_onwK4e9Z.mp3
+   Размер: 252,492 байт
+   Пол: male
+   Описание: A strong voice perfect for delivering a professional broadcast or news story.
+
+19. Lily
+   Voice ID: pFZP5JQG7iQjIQuC4Bku
+   Файл: Lily_pFZP5JQG.mp3
+   Размер: 216,129 байт
+   Пол: female
+   Описание: Velvety British female voice delivers news and narrations with warmth and clarity.
+
+20. Adam
+   Voice ID: pNInz6obpgDQGcFmaJgB
+   Файл: Adam_pNInz6ob.mp3
+   Размер: 226,578 байт
+   Пол: male
+   Описание: A brash, nasally tenor pitch. 
+
+21. Bill
+   Voice ID: pqHfZKP75CvOlQylNhV4
+   Файл: Bill_pqHfZKP7.mp3
+   Размер: 233,266 байт
+   Пол: male
+   Описание: Friendly and comforting voice ready to narrate your stories.
+
