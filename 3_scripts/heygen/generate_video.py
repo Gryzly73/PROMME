@@ -148,7 +148,95 @@ def create_talking_photo(image_asset_id: str) -> str:
     return None
 
 
-def generate_video(image_asset_id: str, audio_asset_id: str) -> str:
+def check_video_status(video_id: str, max_wait_minutes: int = 15) -> dict:
+    """Проверяет статус генерации видео и возвращает URL когда готово."""
+    url = f"{BASE}/v1/video/{video_id}"
+    headers = {"X-Api-Key": API_KEY}
+    
+    start_time = time.time()
+    max_wait_seconds = max_wait_minutes * 60
+    
+    print(f"\n⏳ Ожидание готовности видео (максимум {max_wait_minutes} минут)...")
+    
+    while time.time() - start_time < max_wait_seconds:
+        try:
+            resp = requests.get(url, headers=headers, timeout=10)
+            resp.raise_for_status()
+            result = resp.json()
+            
+            status = result.get("data", {}).get("status") or result.get("status", "unknown")
+            print(f"   Status: {status}")
+            
+            if status == "completed" or status == "done":
+                video_url = (
+                    result.get("data", {}).get("video_url") or
+                    result.get("data", {}).get("url") or
+                    result.get("video_url") or
+                    result.get("url")
+                )
+                if video_url:
+                    print(f"✅ Видео готово!")
+                    return {"status": "done", "video_url": video_url, "data": result}
+                else:
+                    print(f"⚠️  Видео готово, но URL не найден в ответе")
+                    return {"status": "done", "video_url": None, "data": result}
+            elif status == "failed" or status == "error":
+                print(f"❌ Генерация видео не удалась")
+                return {"status": "failed", "video_url": None, "data": result}
+            
+            time.sleep(10)  # Проверяем каждые 10 секунд
+            
+        except requests.exceptions.HTTPError as e:
+            if e.response.status_code == 404:
+                print(f"⚠️  Видео еще не найдено, продолжаем ожидание...")
+                time.sleep(10)
+            else:
+                print(f"⚠️  Ошибка при проверке статуса: {e}")
+                time.sleep(10)
+        except Exception as e:
+            print(f"⚠️  Ошибка: {e}")
+            time.sleep(10)
+    
+    print(f"⏱️  Превышено время ожидания ({max_wait_minutes} минут)")
+    return {"status": "timeout", "video_url": None}
+
+
+def download_video(video_url: str, output_path: str = None) -> str:
+    """Скачивает видео по URL."""
+    if output_path is None:
+        from datetime import datetime
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        output_path = f"video_heygen_{timestamp}.mp4"
+    
+    print(f"\n📥 Скачиваем видео...")
+    print(f"   URL: {video_url[:80]}...")
+    print(f"   Сохраняем в: {output_path}")
+    
+    try:
+        resp = requests.get(video_url, stream=True, timeout=60)
+        resp.raise_for_status()
+        
+        total_size = int(resp.headers.get('content-length', 0))
+        downloaded = 0
+        
+        with open(output_path, 'wb') as f:
+            for chunk in resp.iter_content(chunk_size=8192):
+                if chunk:
+                    f.write(chunk)
+                    downloaded += len(chunk)
+                    if total_size > 0:
+                        percent = (downloaded / total_size) * 100
+                        print(f"\r   Прогресс: {percent:.1f}% ({downloaded}/{total_size} bytes)", end='', flush=True)
+        
+        print(f"\n✅ Видео скачано: {os.path.abspath(output_path)}")
+        return output_path
+        
+    except Exception as e:
+        print(f"\n❌ Ошибка при скачивании: {e}")
+        raise
+
+
+def generate_video(image_asset_id: str, audio_asset_id: str, background: str = "image", talking_photo_id: str = None) -> str:
     """Generate video with photo and audio using HeyGen API."""
     url = f"{BASE}/v2/video/generate"
 
@@ -157,24 +245,42 @@ def generate_video(image_asset_id: str, audio_asset_id: str) -> str:
         "Content-Type": "application/json"
     }
 
-    # Try to create talking photo first
-    talking_photo_id = create_talking_photo(image_asset_id)
+    # Если talking_photo_id не передан, пробуем найти или создать
     if not talking_photo_id:
-        talking_photo_id = image_asset_id
+        # HeyGen может автоматически создать talking_photo при загрузке изображения
+        # Подождем немного дольше
+        print(f"⏳ Ожидание создания talking photo (может занять до 60 секунд)...")
+        talking_photo_id = wait_for_talking_photo(image_asset_id, max_wait_seconds=60, check_interval=5)
+        
+        if not talking_photo_id:
+            talking_photo_id = create_talking_photo(image_asset_id)
+        
+        if not talking_photo_id:
+            print(f"⚠️  Talking photo не найден, пробуем использовать image_asset_id напрямую")
+            talking_photo_id = image_asset_id
+    else:
+        print(f"✅ Используем переданный talking_photo_id: {talking_photo_id}")
 
     # Try different formats
+    # Используем talking_photo_id если доступен, иначе image_asset_id
     formats_to_try = [
         {
             "video_inputs": [{
                 "character": {
                     "type": "talking_photo",
-                    "talking_photo_id": talking_photo_id
+                    "talking_photo_id": talking_photo_id if talking_photo_id else image_asset_id
                 },
                 "voice": {
                     "type": "audio",
                     "audio_asset_id": audio_asset_id
                 },
                 "background": {
+                    "type": background,
+                    "value": "#000000" if background == "color" else None
+                } if background == "color" else {
+                    "type": "image",
+                    "image_asset_id": image_asset_id
+                } if background == "image" else {
                     "type": "color",
                     "value": "#000000"
                 }
@@ -194,6 +300,12 @@ def generate_video(image_asset_id: str, audio_asset_id: str) -> str:
                     "audio_asset_id": audio_asset_id
                 },
                 "background": {
+                    "type": background,
+                    "value": "#000000" if background == "color" else None
+                } if background == "color" else {
+                    "type": "image",
+                    "image_asset_id": image_asset_id
+                } if background == "image" else {
                     "type": "color",
                     "value": "#000000"
                 }
@@ -213,6 +325,12 @@ def generate_video(image_asset_id: str, audio_asset_id: str) -> str:
                     "audio_asset_id": audio_asset_id
                 },
                 "background": {
+                    "type": background,
+                    "value": "#000000" if background == "color" else None
+                } if background == "color" else {
+                    "type": "image",
+                    "image_asset_id": image_asset_id
+                } if background == "image" else {
                     "type": "color",
                     "value": "#000000"
                 }
@@ -270,6 +388,10 @@ def main():
     parser.add_argument("audio_path", help="Путь к аудио файлу")
     parser.add_argument("--image-id", help="image_asset_id (если не указан, загружается из image_asset_id.txt)")
     parser.add_argument("--wait-time", type=int, default=30, help="Время ожидания обработки изображения (секунды)")
+    parser.add_argument("--background", default="image", choices=["image", "color"], 
+                        help="Тип фона: image (использовать фон из изображения), color (черный)")
+    parser.add_argument("--wait-video", type=int, default=15, help="Время ожидания готовности видео (минуты)")
+    parser.add_argument("--download", action="store_true", help="Автоматически скачать видео когда готово")
     
     args = parser.parse_args()
     
@@ -316,16 +438,45 @@ def main():
         
         # Generate video
         print(f"\n🎬 Generating video...")
-        print(f"   image_asset_id: {image_asset_id}")
+        if talking_photo_id:
+            print(f"   talking_photo_id: {talking_photo_id}")
+        else:
+            print(f"   image_asset_id: {image_asset_id}")
         print(f"   audio_asset_id: {audio_asset_id}")
         print()
         
-        video_id = generate_video(image_asset_id, audio_asset_id)
+        video_id = generate_video(
+            talking_photo_id or image_asset_id, 
+            audio_asset_id, 
+            background=args.background,
+            talking_photo_id=talking_photo_id
+        )
         
         if video_id:
             print("\n" + "="*70)
-            print(f"✅ ГОТОВО! Video ID: {video_id}")
+            print(f"✅ Генерация видео запущена! Video ID: {video_id}")
             print("="*70)
+            
+            # Ждем готовности видео, если запрошено
+            if args.download:
+                result = check_video_status(video_id, max_wait_minutes=args.wait_video)
+                
+                if result.get("status") == "done" and result.get("video_url"):
+                    video_url = result["video_url"]
+                    print(f"\n🎬 Video URL: {video_url}")
+                    
+                    # Скачиваем видео
+                    try:
+                        downloaded_path = download_video(video_url)
+                        print("\n" + "="*70)
+                        print(f"✅ ВИДЕО СОХРАНЕНО: {downloaded_path}")
+                        print("="*70)
+                    except Exception as e:
+                        print(f"\n⚠️  Не удалось скачать видео: {e}")
+                        print(f"💡 Скачайте вручную: {video_url}")
+                else:
+                    print(f"\n⚠️  Видео не готово или произошла ошибка")
+                    print(f"   Status: {result.get('status')}")
         else:
             print("\n" + "="*70)
             print("❌ Не удалось создать видео")
