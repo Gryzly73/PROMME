@@ -41,7 +41,8 @@ DEFAULT_END_OF_WORD_BUFFER_MS = 500  # ms
 
 
 def generate_audio_with_elevenlabs(script_text: str, output_dir: str, audio_title: str,
-                                   enable_audio_cutting: bool = False) -> Optional[str]:
+                                   enable_audio_cutting: bool = False,
+                                   voice_id: str = None) -> Optional[str]:
     """
     Generates audio from script text using ElevenLabs API and saves it to a file.
     Optionally cuts the audio into parts based on silence (for multi-avatar videos).
@@ -51,6 +52,7 @@ def generate_audio_with_elevenlabs(script_text: str, output_dir: str, audio_titl
         output_dir: The directory to save the generated audio file.
         audio_title: A title for naming the audio file.
         enable_audio_cutting: If True, attempts to cut audio into parts (requires audio_cutter.py).
+        voice_id: Voice ID to use (if None, uses ELEVENLABS_VOICE_ID from environment).
 
     Returns:
         The path to the generated audio file, or None if generation failed.
@@ -72,12 +74,15 @@ def generate_audio_with_elevenlabs(script_text: str, output_dir: str, audio_titl
     if not ELEVENLABS_API_KEY:
         logger.error("ELEVENLABS_API_KEY not found in environment variables.")
         return None
-    if not ELEVENLABS_VOICE_ID:
-        logger.error("ELEVENLABS_VOICE_ID not found in environment variables.")
+    
+    # Используем переданный voice_id или из окружения
+    selected_voice_id = voice_id or ELEVENLABS_VOICE_ID
+    if not selected_voice_id:
+        logger.error("Voice ID not found. Provide voice_id parameter or set ELEVENLABS_VOICE_ID in environment variables.")
         return None
 
     # ElevenLabs TTS API endpoint
-    tts_url = f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVENLABS_VOICE_ID}"
+    tts_url = f"https://api.elevenlabs.io/v1/text-to-speech/{selected_voice_id}"
 
     headers = {
         "Accept": "audio/mpeg",

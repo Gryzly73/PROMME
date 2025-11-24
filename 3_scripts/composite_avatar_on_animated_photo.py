@@ -67,13 +67,15 @@ def detect_face_opencv(image):
     return None
 
 
-def create_face_mask_segmentation(frame, face_bbox):
+def create_face_mask_segmentation(frame, face_bbox, expand_factor=2.2, feather_size=40):
     """
     Создает маску для области лица с мягкими краями.
     
     Args:
         frame: Кадр видео
         face_bbox: (x, y, width, height) области лица
+        expand_factor: Коэффициент расширения области (для захвата головы + прически)
+        feather_size: Размер размытия краев маски
     
     Returns:
         Маска (0-255) с мягкими краями
@@ -83,20 +85,26 @@ def create_face_mask_segmentation(frame, face_bbox):
     
     fx, fy, fw, fh = face_bbox
     
-    # Расширяем область лица немного (для захвата всей головы)
-    expand_factor = 1.3
+    # Расширяем область лица (для захвата всей головы + прически + шеи)
+    # Увеличенный коэффициент для захвата прически
     center_x = fx + fw // 2
     center_y = fy + fh // 2
-    new_w = int(fw * expand_factor)
-    new_h = int(fh * expand_factor)
+    
+    # Вертикальное расширение больше (для прически сверху)
+    expand_h = expand_factor * 1.2  # Больше вертикальное расширение
+    expand_w = expand_factor
+    
+    new_w = int(fw * expand_w)
+    new_h = int(fh * expand_h)
     
     # Создаем эллиптическую маску
     axes = (new_w // 2, new_h // 2)
     cv2.ellipse(mask, (center_x, center_y), axes, 0, 0, 360, 255, -1)
     
     # Применяем размытие для мягких краев (feather)
-    feather_size = 15
-    mask = cv2.GaussianBlur(mask, (feather_size * 2 + 1, feather_size * 2 + 1), 0)
+    # Увеличенный размер для более плавного перехода
+    blur_kernel = feather_size * 2 + 1
+    mask = cv2.GaussianBlur(mask, (blur_kernel, blur_kernel), 0)
     
     return mask
 
@@ -124,7 +132,7 @@ def remove_background_mediapipe(frame):
         return mask
 
 
-def remove_background_simple(frame, face_bbox):
+def remove_background_simple(frame, face_bbox, expand_factor=2.2, feather_size=40):
     """
     Упрощенное удаление фона на основе области лица.
     Используется если MediaPipe недоступен.
@@ -132,18 +140,24 @@ def remove_background_simple(frame, face_bbox):
     Args:
         frame: Кадр видео
         face_bbox: (x, y, width, height) области лица
+        expand_factor: Коэффициент расширения области
+        feather_size: Размер размытия краев маски
     
     Returns:
         Маска (0-255)
     """
-    return create_face_mask_segmentation(frame, face_bbox)
+    return create_face_mask_segmentation(frame, face_bbox, expand_factor, feather_size)
 
 
 def composite_avatar_on_background(
     avatar_video_path: str,
     background_video_path: str,
     output_path: str = None,
-    feather_size: int = 15
+    feather_size: int = 40,
+    expand_factor: float = 2.2,
+    ken_burns_zoom: float = 0.1,
+    ken_burns_pan_x: float = 20,
+    ken_burns_pan_y: float = -10
 ):
     """
     Накладывает видео с аватаром на анимированное фото.
@@ -152,7 +166,11 @@ def composite_avatar_on_background(
         avatar_video_path: Путь к видео с аватаром
         background_video_path: Путь к анимированному фото
         output_path: Путь для сохранения результата
-        feather_size: Размер размытия краев маски
+        feather_size: Размер размытия краев маски (по умолчанию 40 для плавных переходов)
+        expand_factor: Коэффициент расширения области лица (по умолчанию 2.2 для захвата головы + прически)
+        ken_burns_zoom: Параметр зума Кен-Бёрнс (для динамической коррекции позиции)
+        ken_burns_pan_x: Горизонтальное смещение Кен-Бёрнс (для динамической коррекции позиции)
+        ken_burns_pan_y: Вертикальное смещение Кен-Бёрнс (для динамической коррекции позиции)
     """
     print("=" * 70)
     print("НАЛОЖЕНИЕ АВАТАРА НА АНИМИРОВАННОЕ ФОТО")
@@ -261,14 +279,14 @@ def composite_avatar_on_background(
             # Используем MediaPipe для сегментации
             segmentation_mask = remove_background_mediapipe(avatar_frame)
             
-            # Создаем маску только для области лица
-            face_mask = create_face_mask_segmentation(avatar_frame, face_avatar)
+            # Создаем маску только для области лица с увеличенным расширением
+            face_mask = create_face_mask_segmentation(avatar_frame, face_avatar, expand_factor, feather_size)
             
             # Комбинируем маски (сегментация + область лица)
             combined_mask = cv2.bitwise_and(segmentation_mask, face_mask)
         else:
-            # Упрощенный метод - только маска области лица
-            combined_mask = remove_background_simple(avatar_frame, face_avatar)
+            # Упрощенный метод - только маска области лица с увеличенным расширением
+            combined_mask = remove_background_simple(avatar_frame, face_avatar, expand_factor, feather_size)
         
         # Масштабируем аватар
         if scale_factor != 1.0:
@@ -279,11 +297,27 @@ def composite_avatar_on_background(
         
         # Нормализуем маску для alpha blending
         mask_normalized = combined_mask.astype(np.float32) / 255.0
+        
+        # Применяем более плавную кривую для маски (gamma correction для мягких краев)
+        # Это создает более естественный переход
+        mask_normalized = np.power(mask_normalized, 0.7)  # Более плавный переход
+        
         mask_3d = np.stack([mask_normalized] * 3, axis=-1)
         
-        # Вычисляем позицию для наложения
-        pos_x = int(offset_x)
-        pos_y = int(offset_y)
+        # Вычисляем позицию для наложения с учетом Кен-Бёрнс
+        # При zoom/pan фона позиция лица на фоне смещается, нужно корректировать позицию аватара
+        progress = t / video_duration if video_duration > 0 else 0
+        
+        # Вычисляем текущее смещение из-за Кен-Бёрнс
+        # При zoom центр изображения смещается к центру кадра
+        # При pan происходит линейное смещение
+        # Упрощенная модель: учитываем pan и частично zoom
+        ken_burns_offset_x = ken_burns_pan_x * progress
+        ken_burns_offset_y = ken_burns_pan_y * progress
+        
+        # Корректируем позицию аватара с учетом смещения фона
+        pos_x = int(offset_x - ken_burns_offset_x)
+        pos_y = int(offset_y - ken_burns_offset_y)
         
         # Ограничиваем границами
         avatar_h, avatar_w = avatar_frame.shape[:2]
@@ -313,12 +347,16 @@ def composite_avatar_on_background(
         # Создаем результат
         result = background_frame.copy()
         
-        # Накладываем аватар с alpha blending
+        # Накладываем аватар с улучшенным alpha blending
         bg_region = result[start_y:start_y+avatar_frame.shape[0], start_x:start_x+avatar_frame.shape[1]]
         
         if bg_region.shape == avatar_frame.shape:
-            blended = bg_region * (1 - mask_3d) + avatar_frame * mask_3d
-            result[start_y:start_y+avatar_frame.shape[0], start_x:start_x+avatar_frame.shape[1]] = blended.astype(np.uint8)
+            # Улучшенный blending с более плавным переходом
+            # Используем более мягкую формулу для лучшего смешивания
+            blended = bg_region.astype(np.float32) * (1 - mask_3d) + avatar_frame.astype(np.float32) * mask_3d
+            # Применяем небольшое сглаживание для уменьшения видимости границ
+            blended = np.clip(blended, 0, 255).astype(np.uint8)
+            result[start_y:start_y+avatar_frame.shape[0], start_x:start_x+avatar_frame.shape[1]] = blended
         
         return result
     

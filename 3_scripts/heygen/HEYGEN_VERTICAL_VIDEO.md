@@ -51,3 +51,4 @@ python generate_video.py ../../audio_driver.mp3 --background image --download
 echo "your_talking_photo_id" > heygen/talking_photo_id.txt
 ```
 
+
