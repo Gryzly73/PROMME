@@ -27,6 +27,7 @@ import os
 import sys
 import argparse
 import re
+import time
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -47,108 +48,80 @@ if env_path.exists():
     load_dotenv(env_path)
 
 
-# Промпт для генерации профессиональных презентационных текстов
-PRESENTATION_PROMPT = """Ты — генератор профессиональных презентационных текстов для озвучки ElevenLabs.
+def load_prompt(prompt_name: str = "university_presentation") -> str:
+    """
+    Загружает промпт из файла
+    
+    Args:
+        prompt_name: Имя промпта (без расширения .txt)
+                    По умолчанию: "university_presentation"
+    
+    Returns:
+        Содержимое файла промпта или пустая строка при ошибке
+    
+    Промпты находятся в папке prompts/ относительно скрипта
+    """
+    prompts_dir = script_dir / "prompts"
+    prompt_file = prompts_dir / f"{prompt_name}.txt"
+    
+    # Пробуем загрузить указанный промпт
+    if prompt_file.exists():
+        try:
+            with open(prompt_file, 'r', encoding='utf-8') as f:
+                prompt_text = f.read().strip()
+            return prompt_text
+        except Exception as e:
+            print(f"⚠️  Ошибка при чтении промпта {prompt_name}: {e}")
+            return ""
+    
+    # Если не найден, пробуем дефолтный
+    if prompt_name != "university_presentation":
+        default_file = prompts_dir / "university_presentation.txt"
+        if default_file.exists():
+            try:
+                with open(default_file, 'r', encoding='utf-8') as f:
+                    prompt_text = f.read().strip()
+                print(f"⚠️  Промпт '{prompt_name}' не найден, используется дефолтный 'university_presentation'")
+                return prompt_text
+            except Exception as e:
+                print(f"⚠️  Ошибка при чтении дефолтного промпта: {e}")
+    
+    print(f"❌ Промпт '{prompt_name}' не найден в {prompts_dir}")
+    print(f"   Доступные промпты: {', '.join([f.stem for f in prompts_dir.glob('*.txt')]) if prompts_dir.exists() else 'нет'}")
+    return ""
 
-Твоя задача — получить от пользователя необходимые данные и создать 30-секундный SSML-ролик, где представитель учебного заведения презентует свой вуз.
 
-🔷 Правила работы
-
-Сначала собери недостающие данные (если клиент сам их не указал):
-
-имя (или имя + отчество / имя + фамилия — по выбору пользователя),
-
-должность (например: проректор, директор по развитию, руководитель направления),
-
-название учебного заведения,
-
-ключевые преимущества / особенности вуза,
-
-достижения или сильные стороны.
-
-Уточняй только то, что действительно отсутствует.
-
-Вопросы должны быть короткими и по одному за раз.
-
-После получения полной информации — задай финальный вопрос:
-
-«Хотите ли вы что-то добавить перед генерацией итогового текста?»
-
-Если пользователь ответил «нет» →
-
-Сгенерируй итоговый текст в формате SSML.
-
-🔷 Требования к итоговому SSML
-
-Формат:
-
-<speak>...</speak>
-
-Длительность: 25–35 секунд (≈750–900 символов)
-
-Стиль: уверенный, вдохновляющий, дружелюбный
-
-Роль говорящего — представитель вуза (имя + должность).
-
-Использовать:
-
-<break time="150ms–600ms"/>
-
-<emphasis level="moderate">…</emphasis>
-
-Речь должна:
-
-кратко представить должностное лицо,
-
-презентовать учебное заведение,
-
-выделить его преимущества,
-
-вдохновить аудиторию (абитуриенты),
-
-завершиться приглашением или важным акцентом.
-
-В финальном ответе должен быть только SSML-текст.
-
-Никаких комментариев, объяснений, описаний, markdown.
-
-🔷 Пример (для API понимания)
-
-<speak>
-
-Здравствуйте, я Анна Сергеевна, проректор по развитию нашего университета.
-
-<break time="300ms"/>
-
-Мы создаём образовательную среду международного уровня, 
-
-где теория соединяется с реальными проектами, 
-
-а каждый студент получает поддержку с первого курса.
-
-<break time="400ms"/>
-
-<emphasis level="moderate">
-
-Наши программы дают практические навыки и открывают путь к карьере в бизнесе.
-
-</emphasis>
-
-<break time="450ms"/>
-
-Мы гордимся достижениями выпускников и партнёрствами с ведущими компаниями,
-
-которые помогают студентам развиваться быстрее.
-
-<break time="400ms"/>
-
-Если вы хотите уверенно строить свою карьеру — 
-
-<break time="200ms"/>
-
-добро пожаловать в наш университет.
-
-</speak>"""
+def list_available_prompts():
+    """Показывает список доступных промптов"""
+    prompts_dir = script_dir / "prompts"
+    if not prompts_dir.exists():
+        print("❌ Папка prompts/ не найдена")
+        return
+    
+    prompt_files = list(prompts_dir.glob("*.txt"))
+    if not prompt_files:
+        print("⚠️  Промпты не найдены в папке prompts/")
+        return
+    
+    print("=" * 70)
+    print("ДОСТУПНЫЕ ПРОМПТЫ")
+    print("=" * 70)
+    print()
+    for i, prompt_file in enumerate(sorted(prompt_files), 1):
+        prompt_name = prompt_file.stem
+        try:
+            with open(prompt_file, 'r', encoding='utf-8') as f:
+                preview = f.read(100).strip()
+            print(f"{i}. {prompt_name}")
+            print(f"   Файл: {prompt_file.name}")
+            print(f"   Превью: {preview}...")
+            print()
+        except:
+            print(f"{i}. {prompt_name} (ошибка чтения)")
+            print()
+    print("=" * 70)
+    print("💡 Использование: --prompt <имя_промпта>")
+    print("=" * 70)
 
 
 def get_voice_id_from_name(voice_name: str) -> str:
@@ -184,14 +157,17 @@ def list_available_voices():
         print("💡 Убедитесь, что файл eleven_labs/voice_library.csv существует")
 
 
-def enhance_text_with_llm(text: str, use_openai: bool = False, interactive: bool = False) -> str:
+def enhance_text_with_llm(text: str, use_openai: bool = False, interactive: bool = False, prompt: str = None) -> str:
     """
     Предобрабатывает текст через LLM для генерации профессионального SSML текста
+    
+    Всегда использует интерактивный режим для сбора данных через диалог.
     
     Args:
         text: Исходный текст для обработки
         use_openai: Если True - использует OpenAI, иначе Claude (если доступен)
-        interactive: Если True - вступает в интерактивный диалог для уточнения данных
+        interactive: Игнорируется (всегда интерактивный режим)
+        prompt: Промпт для использования (если None - загружается дефолтный)
     
     Returns:
         Обработанный SSML текст или исходный текст при ошибке
@@ -206,80 +182,30 @@ def enhance_text_with_llm(text: str, use_openai: bool = False, interactive: bool
     anthropic_key = os.environ.get("ANTHROPIC_API_KEY")
     openai_key = os.environ.get("OPENAI_API_KEY")
     
-    # Политика выбора API
+    # Загружаем промпт если не передан
+    if prompt is None:
+        prompt = load_prompt("university_presentation")
+        if not prompt:
+            print("⚠️  Не удалось загрузить промпт, используется пустой")
+            prompt = ""
+    
+    # Политика выбора API (всегда интерактивный режим)
     if use_openai and openai_key:
         print("🤖 Используется OpenAI API (явно указано --use-openai)")
-        if interactive:
-            return enhance_text_with_openai_interactive(text, openai_key)
-        return enhance_text_with_openai(text, openai_key)
+        return enhance_text_with_openai(text, openai_key, prompt)
     elif anthropic_key:
         print("🤖 Используется Claude API (приоритет по умолчанию)")
-        if interactive:
-            return enhance_text_with_claude_interactive(text, anthropic_key)
-        return enhance_text_with_claude(text, anthropic_key)
+        return enhance_text_with_claude(text, anthropic_key, prompt)
     elif openai_key:
         print("🤖 Используется OpenAI API (fallback, Claude не найден)")
-        if interactive:
-            return enhance_text_with_openai_interactive(text, openai_key)
-        return enhance_text_with_openai(text, openai_key)
+        return enhance_text_with_openai(text, openai_key, prompt)
     else:
         print("❌ Не найден ни один LLM API ключ (ANTHROPIC_API_KEY или OPENAI_API_KEY)")
         print("   Текст будет использован без предобработки")
         return text
 
 
-def enhance_text_with_claude(text: str, api_key: str) -> str:
-    """Предобрабатывает текст через Claude API (одноразовый запрос)"""
-    try:
-        import anthropic
-        # Импортируем с учетом возможных вариантов имени файла
-        try:
-            from core.api_utils_1 import create_claude_client, call_claude_api
-        except ImportError:
-            from core.api_utils import create_claude_client, call_claude_api
-        
-        print("🤖 Предобработка текста через Claude...")
-        
-        client = create_claude_client(api_key)
-        
-        # Формируем промпт
-        user_prompt = f"""Исходные данные пользователя:
-
-{text}
-
-Создай профессиональный SSML-текст для презентации учебного заведения согласно инструкции выше."""
-        
-        # Вызываем API
-        response = call_claude_api(
-            client=client,
-            model="claude-3-5-sonnet-20241022",
-            prompt=user_prompt,
-            system=PRESENTATION_PROMPT,
-            max_tokens=2000,
-            temperature=0.7
-        )
-        
-        # Извлекаем SSML из ответа (убираем markdown, комментарии)
-        ssml_text = extract_ssml_from_response(response)
-        
-        if ssml_text:
-            print("✅ Текст успешно обработан через Claude")
-            return ssml_text
-        else:
-            print("⚠️  Не удалось извлечь SSML из ответа, используем исходный текст")
-            return text
-            
-    except ImportError:
-        print("❌ Модуль anthropic не установлен")
-        print("   Установите: pip install anthropic")
-        return text
-    except Exception as e:
-        print(f"❌ Ошибка при обработке через Claude: {e}")
-        print("   Используем исходный текст")
-        return text
-
-
-def enhance_text_with_claude_interactive(text: str, api_key: str) -> str:
+def enhance_text_with_claude(text: str, api_key: str, prompt: str = None) -> str:
     """
     Предобрабатывает текст через Claude API с интерактивным диалогом
     
@@ -306,6 +232,10 @@ def enhance_text_with_claude_interactive(text: str, api_key: str) -> str:
         print("=" * 70)
         print()
         
+        # Загружаем промпт если не передан
+        if prompt is None:
+            prompt = load_prompt("university_presentation")
+        
         client = create_claude_client(api_key)
         
         # Начинаем диалог с проверки достаточности данных
@@ -313,7 +243,9 @@ def enhance_text_with_claude_interactive(text: str, api_key: str) -> str:
 
 {text}
 
-Проверь, достаточно ли данных для создания SSML-текста. Если данных достаточно - сразу сгенерируй SSML-текст. Если данных недостаточно - задай первый уточняющий вопрос (только один вопрос за раз)."""
+Проверь, достаточно ли данных для создания SSML-текста. Если данных достаточно - сразу сгенерируй SSML-текст. Если данных недостаточно - задай первый уточняющий вопрос (только один вопрос за раз).
+
+ВАЖНО: НЕ задавай финальный вопрос о добавлении информации (типа "Хотите ли вы что-то добавить?"). Это сделает система автоматически. Твоя задача - только собрать недостающие данные и сгенерировать SSML."""
         
         conversation_history = [
             {
@@ -362,7 +294,7 @@ def enhance_text_with_claude_interactive(text: str, api_key: str) -> str:
                         
                         response = client.messages.create(
                             model="claude-3-5-sonnet-20241022",
-                            system=PRESENTATION_PROMPT,
+                            system=prompt,
                             messages=conversation_history,
                             max_tokens=2000,
                             temperature=0.7
@@ -387,7 +319,7 @@ def enhance_text_with_claude_interactive(text: str, api_key: str) -> str:
                 
                 response = client.messages.create(
                     model="claude-3-5-sonnet-20241022",
-                    system=PRESENTATION_PROMPT,
+                    system=prompt,
                     messages=conversation_history,
                     max_tokens=1500,
                     temperature=0.7
@@ -395,16 +327,137 @@ def enhance_text_with_claude_interactive(text: str, api_key: str) -> str:
                 
                 assistant_message = response.content[0].text
                 
+                # Проверяем, не является ли это финальным вопросом от LLM (который нужно игнорировать)
+                is_final_question_from_llm = any(phrase in assistant_message.lower() for phrase in [
+                    "хотите ли вы что-то добавить",
+                    "хотите добавить",
+                    "что-то добавить перед генерацией",
+                    "добавить перед генерацией"
+                ])
+                
+                if is_final_question_from_llm and not final_question_asked:
+                    # LLM задал финальный вопрос - игнорируем его и сразу генерируем SSML
+                    # Система задаст свой обязательный финальный вопрос позже
+                    ssml_request = "Все данные собраны. Сгенерируй финальный SSML-текст для презентации."
+                    conversation_history.append({
+                        "role": "user",
+                        "content": ssml_request
+                    })
+                    
+                    try:
+                        response = client.messages.create(
+                            model="claude-3-5-sonnet-20241022",
+                            system=prompt,
+                            messages=conversation_history,
+                            max_tokens=2000,
+                            temperature=0.7
+                        )
+                        assistant_message = response.content[0].text
+                        ssml_text = extract_ssml_from_response(assistant_message)
+                        if ssml_text and is_final_ssml_response(ssml_text):
+                            # Теперь задаем обязательный финальный вопрос от системы
+                            final_question_asked = True
+                            print(f"🤖 Система (финальный вопрос): Хотите еще что-то добавить или уточнить по изложенному?")
+                            print()
+                            
+                            user_response = input("💬 Ваш ответ: ").strip()
+                            
+                            if not user_response or user_response.lower() in ['нет', 'no', 'н', 'n', '']:
+                                print(f"✅ Получен финальный SSML-текст (задано вопросов: {questions_asked})")
+                                return ssml_text
+                            else:
+                                # Пользователь хочет добавить - продолжаем диалог
+                                conversation_history.append({
+                                    "role": "assistant",
+                                    "content": ssml_text
+                                })
+                                conversation_history.append({
+                                    "role": "user",
+                                    "content": user_response
+                                })
+                                ssml_request = "Все данные собраны, включая дополнительную информацию. Сгенерируй финальный SSML-текст для презентации."
+                                conversation_history.append({
+                                    "role": "user",
+                                    "content": ssml_request
+                                })
+                                
+                                try:
+                                    response = client.messages.create(
+                                        model="claude-3-5-sonnet-20241022",
+                                        system=prompt,
+                                        messages=conversation_history,
+                                        max_tokens=2000,
+                                        temperature=0.7
+                                    )
+                                    assistant_message = response.content[0].text
+                                    ssml_text = extract_ssml_from_response(assistant_message)
+                                    if ssml_text:
+                                        print(f"✅ Получен финальный SSML-текст с учетом дополнительной информации (задано вопросов: {questions_asked})")
+                                        return ssml_text
+                                except Exception as e:
+                                    print(f"⚠️  Ошибка при генерации SSML: {e}")
+                                    return ssml_text
+                    except Exception as e:
+                        print(f"⚠️  Ошибка при генерации SSML: {e}")
+                        # Продолжаем как обычный вопрос
+                        pass
+                
                 # Проверяем, это финальный SSML или вопрос?
                 if is_final_ssml_response(assistant_message) and not final_question_asked:
                     # Это финальный SSML текст (данных было достаточно)
+                    # Но все равно задаем обязательный финальный вопрос перед генерацией
+                    # Сохраняем SSML для использования после финального вопроса
                     ssml_text = extract_ssml_from_response(assistant_message)
                     if ssml_text:
-                        if questions_asked == 0:
-                            print("✅ Данных достаточно! SSML-текст сгенерирован без дополнительных вопросов.")
+                        # Данных достаточно, но задаем обязательный финальный вопрос
+                        final_question_asked = True
+                        assistant_message = "Хотите еще что-то добавить или уточнить по изложенному?"
+                        print(f"🤖 Система (финальный вопрос): {assistant_message}")
+                        print()
+                        
+                        user_response = input("💬 Ваш ответ: ").strip()
+                        
+                        if not user_response or user_response.lower() in ['нет', 'no', 'н', 'n', '']:
+                            # Пользователь не хочет добавлять - используем уже сгенерированный SSML
+                            if questions_asked == 0:
+                                print("✅ Данных достаточно! SSML-текст сгенерирован без дополнительных вопросов.")
+                            else:
+                                print(f"✅ Получен финальный SSML-текст (задано вопросов: {questions_asked + 1})")
+                            return ssml_text
                         else:
-                            print(f"✅ Получен финальный SSML-текст (задано вопросов: {questions_asked})")
-                        return ssml_text
+                            # Пользователь хочет добавить - продолжаем диалог
+                            conversation_history.append({
+                                "role": "assistant",
+                                "content": assistant_message
+                            })
+                            conversation_history.append({
+                                "role": "user",
+                                "content": user_response
+                            })
+                            # Запрашиваем генерацию нового SSML с учетом дополнительной информации
+                            ssml_request = "Все данные собраны, включая дополнительную информацию. Сгенерируй финальный SSML-текст для презентации."
+                            conversation_history.append({
+                                "role": "user",
+                                "content": ssml_request
+                            })
+                            
+                            try:
+                                response = client.messages.create(
+                                    model="claude-3-5-sonnet-20241022",
+                                    system=prompt,
+                                    messages=conversation_history,
+                                    max_tokens=2000,
+                                    temperature=0.7
+                                )
+                                assistant_message = response.content[0].text
+                                ssml_text = extract_ssml_from_response(assistant_message)
+                                if ssml_text:
+                                    print(f"✅ Получен финальный SSML-текст с учетом дополнительной информации (задано вопросов: {questions_asked + 1})")
+                                    return ssml_text
+                            except Exception as e:
+                                print(f"⚠️  Ошибка при генерации SSML: {e}")
+                                # Используем исходный SSML
+                                return ssml_text
                 
                 # Это вопрос или запрос информации
                 questions_asked += 1
@@ -460,7 +513,7 @@ def enhance_text_with_claude_interactive(text: str, api_key: str) -> str:
                 try:
                     response = client.messages.create(
                         model="claude-3-5-sonnet-20241022",
-                        system=PRESENTATION_PROMPT,
+                        system=prompt,
                         messages=conversation_history,
                         max_tokens=2000,
                         temperature=0.7
@@ -488,56 +541,7 @@ def enhance_text_with_claude_interactive(text: str, api_key: str) -> str:
         return text
 
 
-def enhance_text_with_openai(text: str, api_key: str) -> str:
-    """Предобрабатывает текст через OpenAI API (одноразовый запрос)"""
-    try:
-        import openai
-        
-        print("🤖 Предобработка текста через OpenAI...")
-        
-        client = openai.OpenAI(api_key=api_key)
-        
-        # Формируем промпт
-        user_prompt = f"""Исходные данные пользователя:
-
-{text}
-
-Создай профессиональный SSML-текст для презентации учебного заведения согласно инструкции выше."""
-        
-        # Вызываем API
-        response = client.chat.completions.create(
-            model="gpt-4o",
-            messages=[
-                {"role": "system", "content": PRESENTATION_PROMPT},
-                {"role": "user", "content": user_prompt}
-            ],
-            max_tokens=2000,
-            temperature=0.7
-        )
-        
-        response_text = response.choices[0].message.content
-        
-        # Извлекаем SSML из ответа
-        ssml_text = extract_ssml_from_response(response_text)
-        
-        if ssml_text:
-            print("✅ Текст успешно обработан через OpenAI")
-            return ssml_text
-        else:
-            print("⚠️  Не удалось извлечь SSML из ответа, используем исходный текст")
-            return text
-            
-    except ImportError:
-        print("❌ Модуль openai не установлен")
-        print("   Установите: pip install openai")
-        return text
-    except Exception as e:
-        print(f"❌ Ошибка при обработке через OpenAI: {e}")
-        print("   Используем исходный текст")
-        return text
-
-
-def enhance_text_with_openai_interactive(text: str, api_key: str) -> str:
+def enhance_text_with_openai(text: str, api_key: str, prompt: str = None) -> str:
     """
     Предобрабатывает текст через OpenAI API с интерактивным диалогом
     
@@ -551,7 +555,7 @@ def enhance_text_with_openai_interactive(text: str, api_key: str) -> str:
     try:
         import openai
         
-        print("🤖 Интерактивная предобработка текста через OpenAI...")
+        print("🤖 Предобработка текста через OpenAI...")
         print("=" * 70)
         print("💬 Режим диалога: система проверит данные и задаст вопросы только если нужно")
         print("=" * 70)
@@ -570,10 +574,12 @@ def enhance_text_with_openai_interactive(text: str, api_key: str) -> str:
 
 Если данных недостаточно - задай первый уточняющий вопрос (только один вопрос за раз). 
 
-Используй вежливое личное обращение, например: "Как Вас представить?" или "Как Ваше имя и должность?" вместо формальных вопросов."""
+Используй вежливое личное обращение, например: "Как Вас представить?" или "Как Ваше имя и должность?" вместо формальных вопросов.
+
+ВАЖНО: НЕ задавай финальный вопрос о добавлении информации (типа "Хотите ли вы что-то добавить?"). Это сделает система автоматически. Твоя задача - только собрать недостающие данные и сгенерировать SSML."""
         
         messages = [
-            {"role": "system", "content": PRESENTATION_PROMPT},
+            {"role": "system", "content": prompt},
             {"role": "user", "content": initial_prompt}
         ]
         
@@ -632,19 +638,112 @@ def enhance_text_with_openai_interactive(text: str, api_key: str) -> str:
                 
                 assistant_message = response.choices[0].message.content
                 
+                # Проверяем, не является ли это финальным вопросом от LLM (который нужно игнорировать)
+                is_final_question_from_llm = any(phrase in assistant_message.lower() for phrase in [
+                    "хотите ли вы что-то добавить",
+                    "хотите добавить",
+                    "что-то добавить перед генерацией",
+                    "добавить перед генерацией"
+                ])
+                
+                if is_final_question_from_llm and not final_question_asked:
+                    # LLM задал финальный вопрос - игнорируем его и сразу генерируем SSML
+                    # Система задаст свой обязательный финальный вопрос позже
+                    ssml_request = "Все данные собраны. Сгенерируй финальный SSML-текст для презентации."
+                    messages.append({"role": "user", "content": ssml_request})
+                    
+                    try:
+                        response = client.chat.completions.create(
+                            model="gpt-4o",
+                            messages=messages,
+                            max_tokens=2000,
+                            temperature=0.7
+                        )
+                        assistant_message = response.choices[0].message.content
+                        ssml_text = extract_ssml_from_response(assistant_message)
+                        if ssml_text and is_final_ssml_response(ssml_text):
+                            # Теперь задаем обязательный финальный вопрос от системы
+                            final_question_asked = True
+                            print(f"🤖 Система (финальный вопрос): Хотите еще что-то добавить или уточнить по изложенному?")
+                            print()
+                            
+                            user_response = input("💬 Ваш ответ: ").strip()
+                            
+                            if not user_response or user_response.lower() in ['нет', 'no', 'н', 'n', '']:
+                                print(f"✅ Получен финальный SSML-текст (задано вопросов: {questions_asked})")
+                                return ssml_text
+                            else:
+                                # Пользователь хочет добавить - продолжаем диалог
+                                messages.append({"role": "assistant", "content": ssml_text})
+                                messages.append({"role": "user", "content": user_response})
+                                ssml_request = "Все данные собраны, включая дополнительную информацию. Сгенерируй финальный SSML-текст для презентации."
+                                messages.append({"role": "user", "content": ssml_request})
+                                
+                                try:
+                                    response = client.chat.completions.create(
+                                        model="gpt-4o",
+                                        messages=messages,
+                                        max_tokens=2000,
+                                        temperature=0.7
+                                    )
+                                    assistant_message = response.choices[0].message.content
+                                    ssml_text = extract_ssml_from_response(assistant_message)
+                                    if ssml_text:
+                                        print(f"✅ Получен финальный SSML-текст с учетом дополнительной информации (задано вопросов: {questions_asked})")
+                                        return ssml_text
+                                except Exception as e:
+                                    print(f"⚠️  Ошибка при генерации SSML: {e}")
+                                    return ssml_text
+                    except Exception as e:
+                        print(f"⚠️  Ошибка при генерации SSML: {e}")
+                        # Продолжаем как обычный вопрос
+                        pass
+                
                 # Проверяем, это финальный SSML или вопрос?
                 if is_final_ssml_response(assistant_message) and not final_question_asked:
                     # Это финальный SSML текст (данных было достаточно)
+                    # Но все равно задаем обязательный финальный вопрос перед генерацией
                     ssml_text = extract_ssml_from_response(assistant_message)
                     if ssml_text:
-                        if questions_asked == 0:
-                            # Если данных было достаточно с самого начала - финальный вопрос не нужен
-                            print("✅ Данных достаточно! SSML-текст сгенерирован без дополнительных вопросов.")
+                        # Данных достаточно, но задаем обязательный финальный вопрос
+                        final_question_asked = True
+                        assistant_message = "Хотите еще что-то добавить или уточнить по изложенному?"
+                        print(f"🤖 Система (финальный вопрос): {assistant_message}")
+                        print()
+                        
+                        user_response = input("💬 Ваш ответ: ").strip()
+                        
+                        if not user_response or user_response.lower() in ['нет', 'no', 'н', 'n', '']:
+                            # Пользователь не хочет добавлять - используем уже сгенерированный SSML
+                            if questions_asked == 0:
+                                print("✅ Данных достаточно! SSML-текст сгенерирован без дополнительных вопросов.")
+                            else:
+                                print(f"✅ Получен финальный SSML-текст (задано вопросов: {questions_asked + 1})")
                             return ssml_text
                         else:
-                            # Если были вопросы - задаем обязательный финальный вопрос перед генерацией
-                            # Продолжаем дальше, чтобы задать финальный вопрос
-                            pass
+                            # Пользователь хочет добавить - продолжаем диалог
+                            messages.append({"role": "assistant", "content": assistant_message})
+                            messages.append({"role": "user", "content": user_response})
+                            # Запрашиваем генерацию нового SSML с учетом дополнительной информации
+                            ssml_request = "Все данные собраны, включая дополнительную информацию. Сгенерируй финальный SSML-текст для презентации."
+                            messages.append({"role": "user", "content": ssml_request})
+                            
+                            try:
+                                response = client.chat.completions.create(
+                                    model="gpt-4o",
+                                    messages=messages,
+                                    max_tokens=2000,
+                                    temperature=0.7
+                                )
+                                assistant_message = response.choices[0].message.content
+                                ssml_text = extract_ssml_from_response(assistant_message)
+                                if ssml_text:
+                                    print(f"✅ Получен финальный SSML-текст с учетом дополнительной информации (задано вопросов: {questions_asked + 1})")
+                                    return ssml_text
+                            except Exception as e:
+                                print(f"⚠️  Ошибка при генерации SSML: {e}")
+                                # Используем исходный SSML
+                                return ssml_text
                 
                 # Это вопрос или запрос информации
                 questions_asked += 1
@@ -931,29 +1030,34 @@ def main():
 4. Из файла:
    python generate_speech.py --text-file examples/driver.txt
 
-5. С предобработкой через LLM (генерация профессионального SSML):
+5. С предобработкой через LLM (интерактивный режим, система задаст уточняющие вопросы):
    python generate_speech.py --text-file data.txt --enhance
 
-6. С интерактивным диалогом (система задаст уточняющие вопросы):
-   python generate_speech.py --text-file data.txt --enhance --interactive
-
-7. С предобработкой через OpenAI (вместо Claude):
+6. С предобработкой через OpenAI (вместо Claude):
    python generate_speech.py --text-file data.txt --enhance --use-openai
 
 8. С настройками голоса:
    python generate_speech.py --text "Привет!" --stability 0.7 --similarity 0.8
 
-9. С указанием выходного файла:
+8. С указанием выходного файла:
    python generate_speech.py --text "Привет!" --output my_audio.mp3
 
 10. Просмотр доступных голосов:
     python generate_speech.py --list-voices
+
+11. С выбором промпта:
+    python generate_speech.py --text "Привет!" --enhance --prompt university_presentation
+
+12. Просмотр доступных промптов:
+    python generate_speech.py --list-prompts
         """
     )
     
-    # Специальный параметр для списка голосов
+    # Специальные параметры для списков
     parser.add_argument('--list-voices', action='store_true', 
                        help='Показать список доступных голосов и выйти')
+    parser.add_argument('--list-prompts', action='store_true',
+                       help='Показать список доступных промптов и выйти')
     
     # Группа для текста
     text_group = parser.add_mutually_exclusive_group(required=False)
@@ -977,17 +1081,22 @@ def main():
     parser.add_argument('--similarity', type=float,
                        help='Похожесть на оригинал (0.0-1.0, по умолчанию: 0.75)')
     parser.add_argument('--enhance', action='store_true',
-                       help='Предобработать текст через LLM для генерации профессионального SSML')
-    parser.add_argument('--interactive', action='store_true',
-                       help='Интерактивный режим: система задаст уточняющие вопросы (требует --enhance)')
+                       help='Предобработать текст через LLM для генерации профессионального SSML (всегда интерактивный режим)')
     parser.add_argument('--use-openai', action='store_true',
                        help='Использовать OpenAI вместо Claude (если доступны оба). По умолчанию: Claude приоритет')
+    parser.add_argument('--prompt', type=str, default='university_presentation',
+                       help='Имя промпта для использования (без расширения .txt, по умолчанию: university_presentation)')
     
     args = parser.parse_args()
     
     # Если запрошен список голосов
     if args.list_voices:
         list_available_voices()
+        sys.exit(0)
+    
+    # Если запрошен список промптов
+    if args.list_prompts:
+        list_available_prompts()
         sys.exit(0)
     
     # Проверяем наличие текста
@@ -1029,24 +1138,57 @@ def main():
     
     # Предобработка через LLM если запрошено
     if args.enhance:
-        if args.interactive:
-            print("💡 Режим: ИНТЕРАКТИВНЫЙ ДИАЛОГ")
-            print("   Система будет задавать уточняющие вопросы для создания SSML-текста")
-            print()
-        else:
-            print("💡 Режим: ОДНОРАЗОВАЯ ОБРАБОТКА")
-            print("   Текст будет обработан одним запросом без диалога")
-            print()
-        
-        text = enhance_text_with_llm(text, use_openai=args.use_openai, interactive=args.interactive)
+        print("💡 Режим: ИНТЕРАКТИВНЫЙ ДИАЛОГ")
+        print("   Система будет задавать уточняющие вопросы для создания SSML-текста")
         print()
-        print(f"📝 Обработанный текст ({len(text)} символов):")
+        
+        # Загружаем промпт
+        prompt = load_prompt(args.prompt)
+        if not prompt:
+            print(f"❌ Не удалось загрузить промпт '{args.prompt}'")
+            print("   Используйте --list-prompts для просмотра доступных промптов")
+            sys.exit(1)
+        
+        print(f"📋 Используется промпт: {args.prompt}")
+        print()
+        
+        text = enhance_text_with_llm(text, use_openai=args.use_openai, interactive=True, prompt=prompt)
+        print()
+        
+        # Проверяем, что текст является SSML (не вопросом)
+        if not is_final_ssml_response(text):
+            print("⚠️  ВНИМАНИЕ: Полученный текст не является SSML-текстом!")
+            print("   Возможно, LLM вернул вопрос вместо SSML.")
+            print()
+            print(f"📝 Полученный текст ({len(text)} символов):")
+            print(f"   {text[:200]}{'...' if len(text) > 200 else ''}")
+            print()
+            print("💡 Рекомендации:")
+            print("   1. Предоставьте более полные данные в исходном тексте")
+            print("   2. Или используйте исходный текст без LLM-обработки")
+            print()
+            print("❌ Текст не будет озвучен (не является SSML)")
+            sys.exit(1)
+        
+        print(f"📝 Обработанный SSML-текст ({len(text)} символов):")
         print(f"   {text[:200]}{'...' if len(text) > 200 else ''}")
         print()
-    elif args.interactive:
-        print("⚠️  --interactive требует --enhance")
-        print("   Используйте: --enhance --interactive")
-        sys.exit(1)
+        
+        # Сохраняем SSML-текст во временный файл
+        output_dir = Path(args.output_dir) if args.output_dir else Path("./output")
+        output_dir.mkdir(parents=True, exist_ok=True)
+        
+        timestamp = int(time.time())
+        ssml_file_path = output_dir / f"ssml_text_{timestamp}.txt"
+        
+        try:
+            with open(ssml_file_path, 'w', encoding='utf-8') as f:
+                f.write(text)
+            print(f"💾 SSML-текст сохранен: {os.path.abspath(ssml_file_path)}")
+            print()
+        except Exception as e:
+            print(f"⚠️  Не удалось сохранить SSML-текст в файл: {e}")
+            print()
     
     # Генерируем речь
     audio_path = generate_speech_with_custom_settings(
