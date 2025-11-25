@@ -15,7 +15,7 @@ if sys.platform == 'win32':
     sys.stdout.reconfigure(encoding='utf-8')
 
 # Загружаем .env
-env_path = Path(__file__).parent / "config" / ".env"
+env_path = Path(__file__).parent.parent.parent / "config" / ".env"
 load_dotenv(env_path)
 
 # Известные русские голоса ElevenLabs (обновляйте по необходимости)
@@ -72,7 +72,7 @@ def open_voice_library():
 
 def save_voice_id(voice_id: str):
     """Сохраняет voice_id в .env файл"""
-    env_path = Path(__file__).parent / "config" / ".env"
+    env_path = Path(__file__).parent.parent.parent / "config" / ".env"
     
     if not env_path.exists():
         print(f"❌ Файл {env_path} не найден")

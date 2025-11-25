@@ -16,7 +16,7 @@ if sys.platform == 'win32':
     sys.stdout.reconfigure(encoding='utf-8')
 
 # Загружаем .env
-env_path = Path(__file__).parent / "config" / ".env"
+env_path = Path(__file__).parent.parent.parent / "config" / ".env"
 load_dotenv(env_path)
 
 def show_redirect_chain():

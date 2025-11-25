@@ -1,10 +1,19 @@
 """
-Тест формата значений в .env файле
+Проверка переменных окружения и формата .env файла
 
-Проверяет, как python-dotenv обрабатывает значения с кавычками и без
+Проверяет:
+1. Наличие обязательных переменных окружения
+2. Формат значений в .env файле
+3. Корректность загрузки через python-dotenv
+
+Использование:
+    python utils/environment/check_environment.py
+    python utils/environment/check_environment.py --format-only  # только проверка формата
+    python utils/environment/check_environment.py --vars-only   # только проверка переменных
 """
 import os
 import sys
+import argparse
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -12,19 +21,91 @@ from dotenv import load_dotenv
 if sys.platform == 'win32':
     sys.stdout.reconfigure(encoding='utf-8')
 
-def test_env_format():
-    """Тестирует различные форматы значений в .env"""
+# Загружаем .env файл
+env_path = Path(__file__).parent.parent.parent / "config" / ".env"
+
+
+# Обязательные переменные
+REQUIRED_VARS = {
+    "ELEVENLABS_API_KEY": "ElevenLabs API ключ для генерации речи",
+    "ELEVENLABS_VOICE_ID": "ID голоса ElevenLabs (русский голос)",
+    "HEYGEN_API_KEY": "HeyGen API ключ для генерации видео",
+    "HEYGEN_AVATAR_ID_1": "ID первого аватара HeyGen"
+}
+
+# Опциональные переменные
+OPTIONAL_VARS = {
+    "HEYGEN_AVATAR_ID_2": "ID второго аватара (для multi-avatar видео)",
+    "ANTHROPIC_API_KEY": "Anthropic Claude API (опционально)",
+    "OPENAI_API_KEY": "OpenAI API (опционально)",
+    "HEDRA_API_KEY": "Hedra API ключ (опционально)"
+}
+
+
+def check_variables():
+    """Проверяет наличие переменных окружения"""
+    print("=" * 70)
+    print("ПРОВЕРКА ПЕРЕМЕННЫХ ОКРУЖЕНИЯ")
+    print("=" * 70)
+    print()
+    
+    # Загружаем .env
+    load_dotenv(env_path)
+    
+    # Проверяем обязательные
+    print("📋 ОБЯЗАТЕЛЬНЫЕ ПЕРЕМЕННЫЕ:")
+    print("-" * 70)
+    missing = []
+    for var, description in REQUIRED_VARS.items():
+        value = os.getenv(var)
+        if not value or value.startswith("your_") or value == "":
+            status = "❌ ОТСУТСТВУЕТ"
+            missing.append(var)
+        else:
+            status = "✅ УСТАНОВЛЕН"
+        print(f"{status:12} {var:25} - {description}")
+    
+    print()
+    print("📋 ОПЦИОНАЛЬНЫЕ ПЕРЕМЕННЫЕ:")
+    print("-" * 70)
+    for var, description in OPTIONAL_VARS.items():
+        value = os.getenv(var)
+        if not value or value.startswith("your_") or value == "":
+            status = "⚪ НЕ УСТАНОВЛЕН"
+        else:
+            status = "✅ УСТАНОВЛЕН"
+        print(f"{status:12} {var:25} - {description}")
+    
+    print()
+    print("=" * 70)
+    if missing:
+        print(f"⚠️  ОТСУТСТВУЮТ {len(missing)} ОБЯЗАТЕЛЬНЫХ ПЕРЕМЕННЫХ:")
+        for var in missing:
+            print(f"   - {var}")
+        print()
+        print("💡 Как получить недостающие ключи:")
+        print("   1. ELEVENLABS_API_KEY: https://elevenlabs.io/")
+        print("   2. ELEVENLABS_VOICE_ID: Запустите python core/get_api_resources.py")
+        print("   3. HEYGEN_API_KEY: https://www.heygen.com/")
+        print("   4. HEYGEN_AVATAR_ID_1: Запустите python core/get_api_resources.py")
+    else:
+        print("✅ ВСЕ ОБЯЗАТЕЛЬНЫЕ ПЕРЕМЕННЫЕ УСТАНОВЛЕНЫ!")
+    print("=" * 70)
+    
+    return len(missing) == 0
+
+
+def check_env_format():
+    """Проверяет формат значений в .env файле"""
     print("="*70)
-    print("ТЕСТ ФОРМАТА ЗНАЧЕНИЙ В .ENV ФАЙЛЕ")
+    print("ПРОВЕРКА ФОРМАТА .ENV ФАЙЛА")
     print("="*70)
     print()
     
-    # Загружаем реальный .env
-    env_path = Path(__file__).parent / "config" / ".env"
-    
     if not env_path.exists():
         print("❌ Файл config/.env не найден")
-        return
+        print(f"   Ожидаемый путь: {env_path}")
+        return False
     
     print("📄 Чтение файла config/.env...")
     print()
@@ -33,7 +114,7 @@ def test_env_format():
     with open(env_path, 'r', encoding='utf-8') as f:
         env_content = f.read()
     
-    # Ищем строку с ELEVENLABS_API_KEY
+    # Ищем строку с ELEVENLABS_API_KEY (пример)
     api_key_line = None
     for line in env_content.split('\n'):
         if line.strip().startswith('ELEVENLABS_API_KEY='):
@@ -41,8 +122,9 @@ def test_env_format():
             break
     
     if not api_key_line:
-        print("❌ Строка ELEVENLABS_API_KEY не найдена в файле")
-        return
+        print("⚠️  Строка ELEVENLABS_API_KEY не найдена в файле")
+        print("   (Это нормально, если ключ еще не установлен)")
+        return True
     
     print("📋 Найденная строка в .env файле:")
     print(f"   {api_key_line}")
@@ -85,7 +167,7 @@ def test_env_format():
     print()
     
     # Загружаем через dotenv
-    load_dotenv(env_path)
+    load_dotenv(env_path, override=True)
     loaded_key = os.environ.get("ELEVENLABS_API_KEY")
     
     if loaded_key:
@@ -107,8 +189,7 @@ def test_env_format():
         else:
             print("✅ Значение загружено корректно (без кавычек)")
     else:
-        print("❌ Значение не загружено")
-        print("   Проверьте формат в .env файле")
+        print("⚠️  Значение не загружено (возможно, не установлено)")
     
     print()
     print("="*70)
@@ -131,7 +212,41 @@ def test_env_format():
     print("   • Если используете кавычки - убедитесь, что они парные")
     print("   • НЕ используйте пробелы вокруг знака =")
     print("   • Убедитесь, что нет пробелов в начале/конце значения")
+    
+    return True
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='Проверка переменных окружения и формата .env файла'
+    )
+    parser.add_argument(
+        '--format-only',
+        action='store_true',
+        help='Только проверка формата .env файла'
+    )
+    parser.add_argument(
+        '--vars-only',
+        action='store_true',
+        help='Только проверка переменных окружения'
+    )
+    
+    args = parser.parse_args()
+    
+    if args.format_only:
+        check_env_format()
+    elif args.vars_only:
+        check_variables()
+    else:
+        # Проверяем и то, и другое
+        print()
+        check_variables()
+        print()
+        print()
+        check_env_format()
+        print()
+
 
 if __name__ == "__main__":
-    test_env_format()
+    main()
 

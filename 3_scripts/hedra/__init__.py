@@ -1,3 +1,0 @@
-# Hedra AI integration module
-
-
