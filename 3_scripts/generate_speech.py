@@ -28,8 +28,16 @@ import sys
 import argparse
 import re
 import time
+import shutil
+import subprocess
 from pathlib import Path
+from typing import Optional
 from dotenv import load_dotenv
+
+try:
+    from mutagen import File as MutagenFile
+except ImportError:  # pragma: no cover
+    MutagenFile = None
 
 # Добавляем путь для импортов
 script_dir = Path(__file__).resolve().parent
@@ -869,6 +877,68 @@ def extract_ssml_from_response(response_text: str) -> str:
     return response_text.strip()
 
 
+def _detect_duration_mutagen(audio_path: Path) -> Optional[float]:
+    if MutagenFile is None:
+        return None
+    try:
+        audio = MutagenFile(str(audio_path))
+        if audio and getattr(audio, "info", None) and getattr(audio.info, "length", None):
+            return float(audio.info.length)
+    except Exception as exc:  # pragma: no cover
+        print(f"⚠️  Mutagen не смог определить длительность ({audio_path.name}): {exc}")
+    return None
+
+
+def _detect_duration_ffprobe(audio_path: Path) -> Optional[float]:
+    ffprobe_path = shutil.which("ffprobe")
+    if not ffprobe_path:
+        return None
+    try:
+        result = subprocess.run(
+            [
+                ffprobe_path,
+                "-v",
+                "error",
+                "-select_streams",
+                "a:0",
+                "-show_entries",
+                "stream=duration",
+                "-of",
+                "default=noprint_wrappers=1:nokey=1",
+                str(audio_path),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        duration_str = result.stdout.strip()
+        if duration_str:
+            return float(duration_str)
+    except Exception as exc:  # pragma: no cover
+        print(f"⚠️  ffprobe не смог определить длительность ({audio_path.name}): {exc}")
+    return None
+
+
+def log_audio_duration(audio_path: Path) -> Optional[float]:
+    """
+    Пытается определить длительность аудиофайла и выводит результат.
+    Возвращает длительность в секундах или None.
+    """
+    duration = _detect_duration_mutagen(audio_path)
+    method = "mutagen" if duration is not None else None
+
+    if duration is None:
+        duration = _detect_duration_ffprobe(audio_path)
+        method = "ffprobe" if duration is not None else None
+
+    if duration is not None:
+        print(f"⏱️  Длительность аудио ({method}): {duration:.2f} сек ({audio_path.name})")
+    else:
+        print(f"⚠️  Не удалось определить длительность аудио автоматически ({audio_path.name})")
+
+    return duration
+
+
 def generate_speech_with_custom_settings(
     text: str,
     voice_id: str = None,
@@ -922,6 +992,9 @@ def generate_speech_with_custom_settings(
         voice_id=selected_voice_id
     )
     
+    if audio_path:
+        log_audio_duration(Path(audio_path))
+
     if audio_path and output_file:
         # Переименовываем файл если указан output_file
         output_path = Path(output_dir) / output_file

@@ -11,6 +11,7 @@ You can use this as-is or simplify further if you don't need audio cutting.
 import os
 import time
 import logging
+import base64
 import requests
 from pathlib import Path
 from typing import Optional
@@ -85,11 +86,9 @@ def generate_audio_with_elevenlabs(script_text: str, output_dir: str, audio_titl
     tts_url = f"https://api.elevenlabs.io/v1/text-to-speech/{selected_voice_id}"
 
     headers = {
-        "Accept": "audio/mpeg",
+        "Accept": "application/json",
         "Content-Type": "application/json",
         "xi-api-key": ELEVENLABS_API_KEY,
-        # Явно указываем язык, соответствующий региону IP (Netherlands)
-        # Это помогает избежать несоответствия между IP и языковыми настройками
         "Accept-Language": "nl-NL,nl;q=0.9,en;q=0.8"
     }
 
@@ -106,8 +105,38 @@ def generate_audio_with_elevenlabs(script_text: str, output_dir: str, audio_titl
 
     try:
         # Make API request with timeout
-        response = requests.post(tts_url, json=data, headers=headers, stream=True, timeout=300)
+        response = requests.post(tts_url, json=data, headers=headers, timeout=300)
         response.raise_for_status()  # Raise exception for HTTP errors
+
+        audio_length_seconds: Optional[float] = None
+        audio_bytes: Optional[bytes] = None
+        content_type = response.headers.get("Content-Type", "")
+
+        if "application/json" in content_type:
+            payload = response.json()
+            audio_b64 = payload.get("audio")
+            audio_length_seconds = payload.get("audio_length_seconds")
+
+            if audio_length_seconds is not None:
+                logger.info("ElevenLabs reported duration: %.2f sec", audio_length_seconds)
+
+            if not audio_b64:
+                logger.error("Received JSON from ElevenLabs without 'audio' field.")
+                return None
+
+            try:
+                audio_bytes = base64.b64decode(audio_b64)
+            except Exception as exc:
+                logger.error("Failed to decode ElevenLabs audio: %s", exc)
+                return None
+        else:
+            # Fallback to streaming binary audio if server didn't return JSON
+            logger.warning("Unexpected content type '%s'. Falling back to streaming audio.", content_type)
+            stream_headers = headers.copy()
+            stream_headers["Accept"] = "audio/mpeg"
+            stream_response = requests.post(tts_url, json=data, headers=stream_headers, stream=True, timeout=300)
+            stream_response.raise_for_status()
+            audio_bytes = b"".join(chunk for chunk in stream_response.iter_content(chunk_size=8192) if chunk)
 
         # Create output directory if it doesn't exist
         Path(output_dir).mkdir(parents=True, exist_ok=True)
@@ -120,10 +149,17 @@ def generate_audio_with_elevenlabs(script_text: str, output_dir: str, audio_titl
         audio_path = os.path.join(output_dir, audio_filename)
 
         # Save audio file
+        if not audio_bytes:
+            logger.error("No audio data received from ElevenLabs.")
+            return None
+
         with open(audio_path, 'wb') as f:
-            for chunk in response.iter_content(chunk_size=8192):
-                if chunk:
-                    f.write(chunk)
+            f.write(audio_bytes)
+
+        if audio_length_seconds is not None:
+            # Сохраняем длительность рядом с аудио (в логах это уже видно)
+            sidecar_path = Path(audio_path).with_suffix(".duration.txt")
+            sidecar_path.write_text(f"{audio_length_seconds:.6f}", encoding="utf-8")
 
         logger.info(f"Successfully generated ElevenLabs audio and saved to {audio_path}")
 
