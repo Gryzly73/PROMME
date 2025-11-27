@@ -1,0 +1,3683 @@
+[
+  {
+    "id": "3b22668c-8e7e-48fb-a3b7-a509df3ccd2b",
+    "name": "Veo 3 Fast T2V",
+    "description": "Veo 3 Fast Text to Video",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "8000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 20,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "d5af0ed3-c505-4495-802b-efb3e8ea741c",
+    "name": "Veo 3 T2V",
+    "description": "Veo 3 Text to Video",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "8000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 55,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "b9daa983-98c8-492e-86d0-d7ede704d4ff",
+    "name": "Veo 2 I2V",
+    "description": "The current state of the art in video generation",
+    "type": "video",
+    "aspect_ratios": [
+      "auto",
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "durations": [
+      "5000",
+      "6000",
+      "7000",
+      "8000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 40,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "e9e1861c-3638-4b80-8efb-f93f27703b85",
+    "name": "Veo 3.1 Fast IE2V",
+    "description": "Generate videos by animating between a first and last frame using Google's Veo 3.1 Fast",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "8000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": true,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 20,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "f2ddf2cf-dcca-4561-b3c1-d43fef96dbba",
+    "name": "Veo 3.1 IE2V",
+    "description": "Generate videos by animating between a first and last frame using Google's Veo 3.1",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "8000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": true,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 55,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "d1dd37a3-e39a-4854-a298-6510289f9cf2",
+    "name": "Hedra Character 3",
+    "description": "",
+    "type": "video",
+    "aspect_ratios": [
+      "1:1",
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "540p",
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "auto"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": true,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 6,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/37f3c4aa-8b1d-4d13-b99b-6cb48bd20f00/public"
+  },
+  {
+    "id": "8a014f26-9147-43ae-ae34-cb9d57476d4c",
+    "name": "Kling 1.6 T2V",
+    "description": "",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "resolutions": [
+      "1080p"
+    ],
+    "durations": [
+      "5000",
+      "10000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 11,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/98c62d94-c29d-4545-0911-9d8ff8712a00/public"
+  },
+  {
+    "id": "b5f854ca-6879-4018-b040-76084ceab97d",
+    "name": "Kling 1.6 I2V",
+    "description": "",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "resolutions": [
+      "1080p"
+    ],
+    "durations": [
+      "5000",
+      "10000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 11,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/98c62d94-c29d-4545-0911-9d8ff8712a00/public"
+  },
+  {
+    "id": "a9c3c80e-2be4-4836-9ff7-b4d12197a5fb",
+    "name": "Kling 2.1 Pro T2V",
+    "description": "Kling Pro Text to Video",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "durations": [
+      "5000",
+      "10000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 15,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/98c62d94-c29d-4545-0911-9d8ff8712a00/public"
+  },
+  {
+    "id": "77eedf4a-fad4-452a-be83-c0fc2a9a5263",
+    "name": "Minimax T2V",
+    "description": "",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "durations": [
+      "6000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 40,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "85584c73-b50e-4021-9ced-7c8fd0826efa",
+    "name": "Minimax I2V",
+    "description": "",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "durations": [
+      "6000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 40,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "4a2d73af-13c2-4126-b8c6-f73b866aa40a",
+    "name": "Seedream 4.0 T2I",
+    "description": "Seedream T2I",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:10",
+      "10:16",
+      "3:2",
+      "2:3",
+      "3:1",
+      "1:3"
+    ],
+    "resolutions": [
+      "1080p",
+      "1440p (2K QHD)",
+      "2160p (4K UHD)"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": true,
+    "price_details": {
+      "credit_cost": 5,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {
+      "16:9": {
+        "1080p": {
+          "width": 1920,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2560,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3840,
+          "height": 2160
+        }
+      },
+      "9:16": {
+        "1080p": {
+          "width": 1080,
+          "height": 1920
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2560
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3840
+        }
+      },
+      "4:3": {
+        "1080p": {
+          "width": 1440,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1920,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2880,
+          "height": 2160
+        }
+      },
+      "3:4": {
+        "1080p": {
+          "width": 1080,
+          "height": 1440
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1920
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2880
+        }
+      },
+      "1:1": {
+        "1080p": {
+          "width": 1080,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2160
+        }
+      },
+      "21:9": {
+        "1080p": {
+          "width": 2520,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 3360,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 5040,
+          "height": 2160
+        }
+      },
+      "9:21": {
+        "1080p": {
+          "width": 1080,
+          "height": 2520
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 3360
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 5040
+        }
+      },
+      "16:10": {
+        "1080p": {
+          "width": 1728,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2304,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3456,
+          "height": 2160
+        }
+      },
+      "10:16": {
+        "1080p": {
+          "width": 1080,
+          "height": 1728
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2304
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3456
+        }
+      },
+      "3:2": {
+        "1080p": {
+          "width": 1620,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2160,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3240,
+          "height": 2160
+        }
+      },
+      "2:3": {
+        "1080p": {
+          "width": 1080,
+          "height": 1620
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2160
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3240
+        }
+      },
+      "3:1": {
+        "1080p": {
+          "width": 3240,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 4320,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 6480,
+          "height": 2160
+        }
+      },
+      "1:3": {
+        "1080p": {
+          "width": 1080,
+          "height": 3240
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 4320
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 6480
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/6aee09d9-d482-4f36-54e5-4eb468d9c600/public"
+  },
+  {
+    "id": "9ad8effd-cc68-4126-89ff-fbacf4965ac1",
+    "name": "Seedream 4.0 I2I",
+    "description": "Seedream I2I",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:10",
+      "10:16",
+      "3:2",
+      "2:3",
+      "3:1",
+      "1:3"
+    ],
+    "resolutions": [
+      "1080p",
+      "1440p (2K QHD)",
+      "2160p (4K UHD)"
+    ],
+    "durations": null,
+    "requires_start_frame": true,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": true,
+    "price_details": {
+      "credit_cost": 5,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {
+      "16:9": {
+        "1080p": {
+          "width": 1920,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2560,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3840,
+          "height": 2160
+        }
+      },
+      "9:16": {
+        "1080p": {
+          "width": 1080,
+          "height": 1920
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2560
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3840
+        }
+      },
+      "4:3": {
+        "1080p": {
+          "width": 1440,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1920,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2880,
+          "height": 2160
+        }
+      },
+      "3:4": {
+        "1080p": {
+          "width": 1080,
+          "height": 1440
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1920
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2880
+        }
+      },
+      "1:1": {
+        "1080p": {
+          "width": 1080,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2160
+        }
+      },
+      "21:9": {
+        "1080p": {
+          "width": 2520,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 3360,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 5040,
+          "height": 2160
+        }
+      },
+      "9:21": {
+        "1080p": {
+          "width": 1080,
+          "height": 2520
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 3360
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 5040
+        }
+      },
+      "16:10": {
+        "1080p": {
+          "width": 1728,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2304,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3456,
+          "height": 2160
+        }
+      },
+      "10:16": {
+        "1080p": {
+          "width": 1080,
+          "height": 1728
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2304
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3456
+        }
+      },
+      "3:2": {
+        "1080p": {
+          "width": 1620,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2160,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3240,
+          "height": 2160
+        }
+      },
+      "2:3": {
+        "1080p": {
+          "width": 1080,
+          "height": 1620
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2160
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3240
+        }
+      },
+      "3:1": {
+        "1080p": {
+          "width": 3240,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 4320,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 6480,
+          "height": 2160
+        }
+      },
+      "1:3": {
+        "1080p": {
+          "width": 1080,
+          "height": 3240
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 4320
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 6480
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/6aee09d9-d482-4f36-54e5-4eb468d9c600/public"
+  },
+  {
+    "id": "9fd2e730-29ce-4f4d-97dc-c561d62e1526",
+    "name": "Dreamina 3.1 T2I",
+    "description": "Dreamina T2I",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:10",
+      "10:16",
+      "3:2",
+      "2:3",
+      "3:1",
+      "1:3"
+    ],
+    "resolutions": [
+      "540p",
+      "720p",
+      "1080p",
+      "1440p (2K QHD)",
+      "2160p (4K UHD)"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": true,
+    "price_details": {
+      "credit_cost": 5,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {
+      "16:9": {
+        "540p": {
+          "width": 960,
+          "height": 540
+        },
+        "720p": {
+          "width": 1280,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1920,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2560,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3840,
+          "height": 2160
+        }
+      },
+      "9:16": {
+        "540p": {
+          "width": 540,
+          "height": 960
+        },
+        "720p": {
+          "width": 720,
+          "height": 1280
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2560
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3840
+        }
+      },
+      "4:3": {
+        "540p": {
+          "width": 720,
+          "height": 540
+        },
+        "720p": {
+          "width": 960,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1440,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1920,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2880,
+          "height": 2160
+        }
+      },
+      "3:4": {
+        "540p": {
+          "width": 540,
+          "height": 720
+        },
+        "720p": {
+          "width": 720,
+          "height": 960
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1440
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1920
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2880
+        }
+      },
+      "1:1": {
+        "540p": {
+          "width": 540,
+          "height": 540
+        },
+        "720p": {
+          "width": 720,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2160
+        }
+      },
+      "21:9": {
+        "540p": {
+          "width": 1260,
+          "height": 540
+        },
+        "720p": {
+          "width": 1680,
+          "height": 720
+        },
+        "1080p": {
+          "width": 2520,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 3360,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 5040,
+          "height": 2160
+        }
+      },
+      "9:21": {
+        "540p": {
+          "width": 540,
+          "height": 1260
+        },
+        "720p": {
+          "width": 720,
+          "height": 1680
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 2520
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 3360
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 5040
+        }
+      },
+      "16:10": {
+        "540p": {
+          "width": 864,
+          "height": 540
+        },
+        "720p": {
+          "width": 1152,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1728,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2304,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3456,
+          "height": 2160
+        }
+      },
+      "10:16": {
+        "540p": {
+          "width": 540,
+          "height": 864
+        },
+        "720p": {
+          "width": 720,
+          "height": 1152
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1728
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2304
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3456
+        }
+      },
+      "3:2": {
+        "540p": {
+          "width": 810,
+          "height": 540
+        },
+        "720p": {
+          "width": 1080,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1620,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2160,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3240,
+          "height": 2160
+        }
+      },
+      "2:3": {
+        "540p": {
+          "width": 540,
+          "height": 810
+        },
+        "720p": {
+          "width": 720,
+          "height": 1080
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1620
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2160
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3240
+        }
+      },
+      "3:1": {
+        "540p": {
+          "width": 1620,
+          "height": 540
+        },
+        "720p": {
+          "width": 2160,
+          "height": 720
+        },
+        "1080p": {
+          "width": 3240,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 4320,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 6480,
+          "height": 2160
+        }
+      },
+      "1:3": {
+        "540p": {
+          "width": 540,
+          "height": 1620
+        },
+        "720p": {
+          "width": 720,
+          "height": 2160
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 3240
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 4320
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 6480
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/6aee09d9-d482-4f36-54e5-4eb468d9c600/public"
+  },
+  {
+    "id": "83bc198b-88cf-43cc-8d71-28d1a7f885d1",
+    "name": "MiniMax Hailuo 2.3 Fast Pro I2V",
+    "description": "MiniMax Hailuo 2.3 Fast Pro I2V (1080p)",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "1080p"
+    ],
+    "durations": [
+      "6000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 7,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "b917e7da-f0a4-42d1-b52f-67ee11569cc8",
+    "name": "MiniMax Hailuo 2.3 Fast Standard I2V",
+    "description": "MiniMax Hailuo 2.3 Fast Standard I2V (768p)",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "768p"
+    ],
+    "durations": [
+      "6000",
+      "10000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 4,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "c81e401b-6036-4e1f-9165-60eafcee9dd3",
+    "name": "Nano Banana Pro I2I",
+    "description": "Higher fidelity Nano Banana image-to-image generation",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "resolutions": [
+      "1K",
+      "2K",
+      "4K"
+    ],
+    "durations": null,
+    "requires_start_frame": true,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 5,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {},
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/858817a1-e723-4b20-eb1c-cd4999c9bf00/public"
+  },
+  {
+    "id": "fb657777-6b02-478d-87a9-e02e8c53748c",
+    "name": "Veo 3 I2V",
+    "description": "Veo 3 Image to Video",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "8000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 55,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "f2918f0e-0a51-411c-89d6-3ae1f74b6c67",
+    "name": "MiniMax Hailuo 2.3 Pro I2V",
+    "description": "MiniMax Hailuo 2.3 Pro I2V (1080p)",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "1080p"
+    ],
+    "durations": [
+      "6000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 10,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "1639d495-b614-43f6-942c-59afb8740cca",
+    "name": "MiniMax Hailuo 2.3 Pro T2V",
+    "description": "MiniMax Hailuo 2.3 Pro T2V (1080p)",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "1080p"
+    ],
+    "durations": [
+      "6000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 10,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "e64f6371-78a4-4143-b535-b69a17475ad6",
+    "name": "MiniMax Hailuo 2.3 Standard I2V",
+    "description": "MiniMax Hailuo 2.3 Standard I2V (768p)",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "768p"
+    ],
+    "durations": [
+      "6000",
+      "10000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 6,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "703f522b-688b-4a1d-b52b-5d91ee297fcb",
+    "name": "MiniMax Hailuo 2.3 Standard T2V",
+    "description": "MiniMax Hailuo 2.3 Standard T2V (768p)",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "768p"
+    ],
+    "durations": [
+      "6000",
+      "10000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 6,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "c32ec32d-9f90-4557-b463-f412ef0e51f0",
+    "name": "Nano Banana I2I",
+    "description": "Gemini 2.5 Flash Image to Image",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "21:9",
+      "4:3",
+      "3:2",
+      "2:3",
+      "5:4",
+      "4:5",
+      "3:4"
+    ],
+    "resolutions": [],
+    "durations": null,
+    "requires_start_frame": true,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 5,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {},
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "96d9d17d-a350-41d7-bb2e-006ff0a099c1",
+    "name": "Nano Banana Pro T2I",
+    "description": "Higher fidelity Nano Banana text-to-image generation",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "resolutions": [
+      "1K",
+      "2K",
+      "4K"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 5,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {},
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/858817a1-e723-4b20-eb1c-cd4999c9bf00/public"
+  },
+  {
+    "id": "ae01e1fd-5917-4e79-a65c-983b322bc5ce",
+    "name": "Nano Banana T2I",
+    "description": "Gemini 2.5 Flash Text to Image",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "21:9",
+      "4:3",
+      "3:2",
+      "2:3",
+      "5:4",
+      "4:5",
+      "3:4"
+    ],
+    "resolutions": [],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 5,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {},
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "9963e814-d1ee-4518-a844-7ed380ddbb20",
+    "name": "Veo 3 Fast I2V",
+    "description": "Veo 3 Fast Image to Video",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "8000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 20,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "39ffdf48-52b3-4381-958c-030d0c501d73",
+    "name": "Veo 2 T2V",
+    "description": "The current state of the art in video generation",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "durations": [
+      "5000",
+      "6000",
+      "7000",
+      "8000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 40,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "b138e1a1-2a95-4cb7-b93c-a60a2aa9a9b2",
+    "name": "Flux 1.1 Ultra",
+    "description": "Professional grade quality with enhanced realism",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "21:9",
+      "9:21",
+      "3:2",
+      "2:3"
+    ],
+    "resolutions": [
+      "fixed"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 10,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {
+      "16:9": {
+        "fixed": {
+          "width": 2752,
+          "height": 1536
+        }
+      },
+      "9:16": {
+        "fixed": {
+          "width": 1536,
+          "height": 2752
+        }
+      },
+      "1:1": {
+        "fixed": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "4:3": {
+        "fixed": {
+          "width": 2368,
+          "height": 1792
+        }
+      },
+      "3:4": {
+        "fixed": {
+          "width": 1792,
+          "height": 2368
+        }
+      },
+      "21:9": {
+        "fixed": {
+          "width": 3136,
+          "height": 1344
+        }
+      },
+      "9:21": {
+        "fixed": {
+          "width": 1344,
+          "height": 3136
+        }
+      },
+      "3:2": {
+        "fixed": {
+          "width": 2496,
+          "height": 1664
+        }
+      },
+      "2:3": {
+        "fixed": {
+          "width": 1664,
+          "height": 2496
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/6b313b50-d513-49c0-7ffd-8d0958be0c00/public"
+  },
+  {
+    "id": "14404737-a366-4c84-a00f-6b2581db1435",
+    "name": "MiniMax Hailuo-02 Pro I2V",
+    "description": "MiniMax Hailuo-02 Pro Image to Video (1080p)",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "1080p"
+    ],
+    "durations": [
+      "6000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 16,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "d11481da-b973-4e72-ade0-7e8a86915bbf",
+    "name": "MiniMax Hailuo-02 Standard I2V",
+    "description": "MiniMax Hailuo-02 Standard Image to Video (768p)",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "768p"
+    ],
+    "durations": [
+      "6000",
+      "10000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 8,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "d2816cd3-cd32-4de2-8d41-6a2cb90511a9",
+    "name": "MiniMax Hailuo-02 Pro T2V",
+    "description": "MiniMax Hailuo-02 Pro Text to Video (1080p)",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "1080p"
+    ],
+    "durations": [
+      "6000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 16,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "d3e5529a-ee3d-486d-a64d-5d170f56800c",
+    "name": "MiniMax Hailuo-02 Standard T2V",
+    "description": "MiniMax Hailuo-02 Standard Text to Video (768p)",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9"
+    ],
+    "resolutions": [
+      "768p"
+    ],
+    "durations": [
+      "6000",
+      "10000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 8,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/63b68260-8e4d-46cd-d107-70e41dc9e900/public"
+  },
+  {
+    "id": "80e2f925-20d9-4208-8d58-5ea6405822d8",
+    "name": "Kling 2.1 Master I2V",
+    "description": "Kling Master Image to Video",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "durations": [
+      "5000",
+      "10000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 35,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/98c62d94-c29d-4545-0911-9d8ff8712a00/public"
+  },
+  {
+    "id": "e10a919e-0c42-4782-b6b8-aba73b8f4b45",
+    "name": "Kling 2.1 Master T2V",
+    "description": "Kling Master Text to Video",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "durations": [
+      "5000",
+      "10000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 35,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/98c62d94-c29d-4545-0911-9d8ff8712a00/public"
+  },
+  {
+    "id": "45e44fc3-691b-4e87-8b55-e8ac30bc95d7",
+    "name": "Flux 1.1 Pro",
+    "description": "Improved image composition and detail over Flux Dev",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:10",
+      "10:16",
+      "3:2",
+      "2:3",
+      "3:1",
+      "1:3"
+    ],
+    "resolutions": [
+      "540p",
+      "720p",
+      "1080p",
+      "1440p (2K QHD)",
+      "2160p (4K UHD)"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": true,
+    "price_details": {
+      "credit_cost": 7,
+      "unit_scale": 1,
+      "billing_unit": "megapixel"
+    },
+    "dimensions": {
+      "16:9": {
+        "540p": {
+          "width": 960,
+          "height": 540
+        },
+        "720p": {
+          "width": 1280,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1920,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2560,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3840,
+          "height": 2160
+        }
+      },
+      "9:16": {
+        "540p": {
+          "width": 540,
+          "height": 960
+        },
+        "720p": {
+          "width": 720,
+          "height": 1280
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2560
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3840
+        }
+      },
+      "4:3": {
+        "540p": {
+          "width": 720,
+          "height": 540
+        },
+        "720p": {
+          "width": 960,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1440,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1920,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2880,
+          "height": 2160
+        }
+      },
+      "3:4": {
+        "540p": {
+          "width": 540,
+          "height": 720
+        },
+        "720p": {
+          "width": 720,
+          "height": 960
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1440
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1920
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2880
+        }
+      },
+      "1:1": {
+        "540p": {
+          "width": 540,
+          "height": 540
+        },
+        "720p": {
+          "width": 720,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2160
+        }
+      },
+      "21:9": {
+        "540p": {
+          "width": 1260,
+          "height": 540
+        },
+        "720p": {
+          "width": 1680,
+          "height": 720
+        },
+        "1080p": {
+          "width": 2520,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 3360,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 5040,
+          "height": 2160
+        }
+      },
+      "9:21": {
+        "540p": {
+          "width": 540,
+          "height": 1260
+        },
+        "720p": {
+          "width": 720,
+          "height": 1680
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 2520
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 3360
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 5040
+        }
+      },
+      "16:10": {
+        "540p": {
+          "width": 864,
+          "height": 540
+        },
+        "720p": {
+          "width": 1152,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1728,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2304,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3456,
+          "height": 2160
+        }
+      },
+      "10:16": {
+        "540p": {
+          "width": 540,
+          "height": 864
+        },
+        "720p": {
+          "width": 720,
+          "height": 1152
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1728
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2304
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3456
+        }
+      },
+      "3:2": {
+        "540p": {
+          "width": 810,
+          "height": 540
+        },
+        "720p": {
+          "width": 1080,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1620,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2160,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3240,
+          "height": 2160
+        }
+      },
+      "2:3": {
+        "540p": {
+          "width": 540,
+          "height": 810
+        },
+        "720p": {
+          "width": 720,
+          "height": 1080
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1620
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2160
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3240
+        }
+      },
+      "3:1": {
+        "540p": {
+          "width": 1620,
+          "height": 540
+        },
+        "720p": {
+          "width": 2160,
+          "height": 720
+        },
+        "1080p": {
+          "width": 3240,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 4320,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 6480,
+          "height": 2160
+        }
+      },
+      "1:3": {
+        "540p": {
+          "width": 540,
+          "height": 1620
+        },
+        "720p": {
+          "width": 720,
+          "height": 2160
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 3240
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 4320
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 6480
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/6b313b50-d513-49c0-7ffd-8d0958be0c00/public"
+  },
+  {
+    "id": "5064bef6-38e5-4881-812f-4b682ac2cf88",
+    "name": "Flux Dev",
+    "description": "High quality images from text",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:10",
+      "10:16",
+      "3:2",
+      "2:3",
+      "3:1",
+      "1:3"
+    ],
+    "resolutions": [
+      "540p",
+      "720p",
+      "1080p",
+      "1440p (2K QHD)",
+      "2160p (4K UHD)"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": true,
+    "price_details": {
+      "credit_cost": 4,
+      "unit_scale": 1,
+      "billing_unit": "megapixel"
+    },
+    "dimensions": {
+      "16:9": {
+        "540p": {
+          "width": 960,
+          "height": 540
+        },
+        "720p": {
+          "width": 1280,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1920,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2560,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3840,
+          "height": 2160
+        }
+      },
+      "9:16": {
+        "540p": {
+          "width": 540,
+          "height": 960
+        },
+        "720p": {
+          "width": 720,
+          "height": 1280
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2560
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3840
+        }
+      },
+      "4:3": {
+        "540p": {
+          "width": 720,
+          "height": 540
+        },
+        "720p": {
+          "width": 960,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1440,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1920,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2880,
+          "height": 2160
+        }
+      },
+      "3:4": {
+        "540p": {
+          "width": 540,
+          "height": 720
+        },
+        "720p": {
+          "width": 720,
+          "height": 960
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1440
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1920
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2880
+        }
+      },
+      "1:1": {
+        "540p": {
+          "width": 540,
+          "height": 540
+        },
+        "720p": {
+          "width": 720,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2160
+        }
+      },
+      "21:9": {
+        "540p": {
+          "width": 1260,
+          "height": 540
+        },
+        "720p": {
+          "width": 1680,
+          "height": 720
+        },
+        "1080p": {
+          "width": 2520,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 3360,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 5040,
+          "height": 2160
+        }
+      },
+      "9:21": {
+        "540p": {
+          "width": 540,
+          "height": 1260
+        },
+        "720p": {
+          "width": 720,
+          "height": 1680
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 2520
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 3360
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 5040
+        }
+      },
+      "16:10": {
+        "540p": {
+          "width": 864,
+          "height": 540
+        },
+        "720p": {
+          "width": 1152,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1728,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2304,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3456,
+          "height": 2160
+        }
+      },
+      "10:16": {
+        "540p": {
+          "width": 540,
+          "height": 864
+        },
+        "720p": {
+          "width": 720,
+          "height": 1152
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1728
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2304
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3456
+        }
+      },
+      "3:2": {
+        "540p": {
+          "width": 810,
+          "height": 540
+        },
+        "720p": {
+          "width": 1080,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1620,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2160,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3240,
+          "height": 2160
+        }
+      },
+      "2:3": {
+        "540p": {
+          "width": 540,
+          "height": 810
+        },
+        "720p": {
+          "width": 720,
+          "height": 1080
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1620
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2160
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3240
+        }
+      },
+      "3:1": {
+        "540p": {
+          "width": 1620,
+          "height": 540
+        },
+        "720p": {
+          "width": 2160,
+          "height": 720
+        },
+        "1080p": {
+          "width": 3240,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 4320,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 6480,
+          "height": 2160
+        }
+      },
+      "1:3": {
+        "540p": {
+          "width": 540,
+          "height": 1620
+        },
+        "720p": {
+          "width": 720,
+          "height": 2160
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 3240
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 4320
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 6480
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/6b313b50-d513-49c0-7ffd-8d0958be0c00/public"
+  },
+  {
+    "id": "5a57114f-4d51-4d59-88cd-6bb64015ebd2",
+    "name": "Kling 2.1 Pro I2V",
+    "description": "Kling Pro Image to Video",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "durations": [
+      "5000",
+      "10000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 15,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/98c62d94-c29d-4545-0911-9d8ff8712a00/public"
+  },
+  {
+    "id": "f4561817-d7f1-46bd-a3ab-1e8cb12e984c",
+    "name": "Flux Kontext Pro T2I",
+    "description": "Kontext Pro Text to Image",
+    "type": "image",
+    "aspect_ratios": [
+      "21:9",
+      "16:9",
+      "4:3",
+      "3:2",
+      "1:1",
+      "2:3",
+      "3:4",
+      "9:16",
+      "9:21"
+    ],
+    "resolutions": [
+      "fixed"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 5,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {
+      "1:1": {
+        "fixed": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "16:9": {
+        "fixed": {
+          "width": 1365,
+          "height": 768
+        }
+      },
+      "9:16": {
+        "fixed": {
+          "width": 768,
+          "height": 1365
+        }
+      },
+      "4:3": {
+        "fixed": {
+          "width": 1182,
+          "height": 886
+        }
+      },
+      "3:4": {
+        "fixed": {
+          "width": 886,
+          "height": 1182
+        }
+      },
+      "3:2": {
+        "fixed": {
+          "width": 1254,
+          "height": 836
+        }
+      },
+      "2:3": {
+        "fixed": {
+          "width": 836,
+          "height": 1254
+        }
+      },
+      "21:9": {
+        "fixed": {
+          "width": 1536,
+          "height": 658
+        }
+      },
+      "9:21": {
+        "fixed": {
+          "width": 658,
+          "height": 1536
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/6b313b50-d513-49c0-7ffd-8d0958be0c00/public"
+  },
+  {
+    "id": "2b4f4032-f374-4030-ab75-e0281c59e20f",
+    "name": "Flux Kontext Pro I2I",
+    "description": "Kontext Pro Image to Image (Editing)",
+    "type": "image",
+    "aspect_ratios": [],
+    "resolutions": [],
+    "durations": null,
+    "requires_start_frame": true,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 5,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {},
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/6b313b50-d513-49c0-7ffd-8d0958be0c00/public"
+  },
+  {
+    "id": "29dff3d8-9289-4997-9200-29c29ad777fc",
+    "name": "Flux Kontext Max T2I",
+    "description": "Kontext Max Text to Image",
+    "type": "image",
+    "aspect_ratios": [
+      "21:9",
+      "16:9",
+      "4:3",
+      "3:2",
+      "1:1",
+      "2:3",
+      "3:4",
+      "9:16",
+      "9:21"
+    ],
+    "resolutions": [
+      "fixed"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 10,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {
+      "1:1": {
+        "fixed": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "16:9": {
+        "fixed": {
+          "width": 1365,
+          "height": 768
+        }
+      },
+      "9:16": {
+        "fixed": {
+          "width": 768,
+          "height": 1365
+        }
+      },
+      "4:3": {
+        "fixed": {
+          "width": 1182,
+          "height": 886
+        }
+      },
+      "3:4": {
+        "fixed": {
+          "width": 886,
+          "height": 1182
+        }
+      },
+      "3:2": {
+        "fixed": {
+          "width": 1254,
+          "height": 836
+        }
+      },
+      "2:3": {
+        "fixed": {
+          "width": 836,
+          "height": 1254
+        }
+      },
+      "21:9": {
+        "fixed": {
+          "width": 1536,
+          "height": 658
+        }
+      },
+      "9:21": {
+        "fixed": {
+          "width": 658,
+          "height": 1536
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/6b313b50-d513-49c0-7ffd-8d0958be0c00/public"
+  },
+  {
+    "id": "23318e46-f365-453a-8eaa-1489f0d12df2",
+    "name": "Flux Kontext Max I2I",
+    "description": "Kontext Max Image to Image (Editing)",
+    "type": "image",
+    "aspect_ratios": [],
+    "resolutions": [],
+    "durations": null,
+    "requires_start_frame": true,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 10,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {},
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/6b313b50-d513-49c0-7ffd-8d0958be0c00/public"
+  },
+  {
+    "id": "642216b1-2282-4066-8215-ea4715eea6d7",
+    "name": "Imagen3",
+    "description": "The latest text to image model from Google",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4"
+    ],
+    "resolutions": [
+      "fixed"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 8,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {
+      "16:9": {
+        "fixed": {
+          "width": 1408,
+          "height": 768
+        }
+      },
+      "9:16": {
+        "fixed": {
+          "width": 768,
+          "height": 1024
+        }
+      },
+      "1:1": {
+        "fixed": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "4:3": {
+        "fixed": {
+          "width": 1280,
+          "height": 896
+        }
+      },
+      "3:4": {
+        "fixed": {
+          "width": 896,
+          "height": 1280
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "18fd3aa1-a64c-44f6-a5a4-ed1ec831c72b",
+    "name": "Imagen4",
+    "description": "The latest text to image model from Google",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4"
+    ],
+    "resolutions": [
+      "fixed"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 8,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {
+      "16:9": {
+        "fixed": {
+          "width": 1408,
+          "height": 768
+        }
+      },
+      "9:16": {
+        "fixed": {
+          "width": 768,
+          "height": 1024
+        }
+      },
+      "1:1": {
+        "fixed": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "4:3": {
+        "fixed": {
+          "width": 1280,
+          "height": 896
+        }
+      },
+      "3:4": {
+        "fixed": {
+          "width": 896,
+          "height": 1280
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "a66300b4-f76e-4c4a-ac41-b31694ff585e",
+    "name": "Sana",
+    "description": "Fast generations with high resolution caps",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:10",
+      "10:16",
+      "3:2",
+      "2:3",
+      "3:1",
+      "1:3"
+    ],
+    "resolutions": [
+      "540p",
+      "720p",
+      "1080p",
+      "1440p (2K QHD)",
+      "2160p (4K UHD)"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": true,
+    "price_details": {
+      "credit_cost": 1,
+      "unit_scale": 1,
+      "billing_unit": "megapixel"
+    },
+    "dimensions": {
+      "16:9": {
+        "540p": {
+          "width": 960,
+          "height": 540
+        },
+        "720p": {
+          "width": 1280,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1920,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2560,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3840,
+          "height": 2160
+        }
+      },
+      "9:16": {
+        "540p": {
+          "width": 540,
+          "height": 960
+        },
+        "720p": {
+          "width": 720,
+          "height": 1280
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2560
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3840
+        }
+      },
+      "4:3": {
+        "540p": {
+          "width": 720,
+          "height": 540
+        },
+        "720p": {
+          "width": 960,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1440,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1920,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2880,
+          "height": 2160
+        }
+      },
+      "3:4": {
+        "540p": {
+          "width": 540,
+          "height": 720
+        },
+        "720p": {
+          "width": 720,
+          "height": 960
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1440
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1920
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2880
+        }
+      },
+      "1:1": {
+        "540p": {
+          "width": 540,
+          "height": 540
+        },
+        "720p": {
+          "width": 720,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2160
+        }
+      },
+      "21:9": {
+        "540p": {
+          "width": 1260,
+          "height": 540
+        },
+        "720p": {
+          "width": 1680,
+          "height": 720
+        },
+        "1080p": {
+          "width": 2520,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 3360,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 5040,
+          "height": 2160
+        }
+      },
+      "9:21": {
+        "540p": {
+          "width": 540,
+          "height": 1260
+        },
+        "720p": {
+          "width": 720,
+          "height": 1680
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 2520
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 3360
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 5040
+        }
+      },
+      "16:10": {
+        "540p": {
+          "width": 864,
+          "height": 540
+        },
+        "720p": {
+          "width": 1152,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1728,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2304,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3456,
+          "height": 2160
+        }
+      },
+      "10:16": {
+        "540p": {
+          "width": 540,
+          "height": 864
+        },
+        "720p": {
+          "width": 720,
+          "height": 1152
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1728
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2304
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3456
+        }
+      },
+      "3:2": {
+        "540p": {
+          "width": 810,
+          "height": 540
+        },
+        "720p": {
+          "width": 1080,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1620,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2160,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3240,
+          "height": 2160
+        }
+      },
+      "2:3": {
+        "540p": {
+          "width": 540,
+          "height": 810
+        },
+        "720p": {
+          "width": 720,
+          "height": 1080
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1620
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2160
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3240
+        }
+      },
+      "3:1": {
+        "540p": {
+          "width": 1620,
+          "height": 540
+        },
+        "720p": {
+          "width": 2160,
+          "height": 720
+        },
+        "1080p": {
+          "width": 3240,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 4320,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 6480,
+          "height": 2160
+        }
+      },
+      "1:3": {
+        "540p": {
+          "width": 540,
+          "height": 1620
+        },
+        "720p": {
+          "width": 720,
+          "height": 2160
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 3240
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 4320
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 6480
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/aece476c-c2a6-453e-8d92-79b13ea12e00/public"
+  },
+  {
+    "id": "c3c65e76-31c2-4c93-836a-6e89bd1c8aa7",
+    "name": "Recraft V3",
+    "description": "The current state of the art in image generation",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:10",
+      "10:16",
+      "3:2",
+      "2:3",
+      "3:1",
+      "1:3"
+    ],
+    "resolutions": [
+      "540p",
+      "720p",
+      "1080p",
+      "1440p (2K QHD)",
+      "2160p (4K UHD)"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": true,
+    "price_details": {
+      "credit_cost": 7,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {
+      "16:9": {
+        "540p": {
+          "width": 960,
+          "height": 540
+        },
+        "720p": {
+          "width": 1280,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1920,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2560,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3840,
+          "height": 2160
+        }
+      },
+      "9:16": {
+        "540p": {
+          "width": 540,
+          "height": 960
+        },
+        "720p": {
+          "width": 720,
+          "height": 1280
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1920
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2560
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3840
+        }
+      },
+      "4:3": {
+        "540p": {
+          "width": 720,
+          "height": 540
+        },
+        "720p": {
+          "width": 960,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1440,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1920,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2880,
+          "height": 2160
+        }
+      },
+      "3:4": {
+        "540p": {
+          "width": 540,
+          "height": 720
+        },
+        "720p": {
+          "width": 720,
+          "height": 960
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1440
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1920
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2880
+        }
+      },
+      "1:1": {
+        "540p": {
+          "width": 540,
+          "height": 540
+        },
+        "720p": {
+          "width": 720,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 2160
+        }
+      },
+      "21:9": {
+        "540p": {
+          "width": 1260,
+          "height": 540
+        },
+        "720p": {
+          "width": 1680,
+          "height": 720
+        },
+        "1080p": {
+          "width": 2520,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 3360,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 5040,
+          "height": 2160
+        }
+      },
+      "9:21": {
+        "540p": {
+          "width": 540,
+          "height": 1260
+        },
+        "720p": {
+          "width": 720,
+          "height": 1680
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 2520
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 3360
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 5040
+        }
+      },
+      "16:10": {
+        "540p": {
+          "width": 864,
+          "height": 540
+        },
+        "720p": {
+          "width": 1152,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1728,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2304,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3456,
+          "height": 2160
+        }
+      },
+      "10:16": {
+        "540p": {
+          "width": 540,
+          "height": 864
+        },
+        "720p": {
+          "width": 720,
+          "height": 1152
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1728
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2304
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3456
+        }
+      },
+      "3:2": {
+        "540p": {
+          "width": 810,
+          "height": 540
+        },
+        "720p": {
+          "width": 1080,
+          "height": 720
+        },
+        "1080p": {
+          "width": 1620,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 2160,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 3240,
+          "height": 2160
+        }
+      },
+      "2:3": {
+        "540p": {
+          "width": 540,
+          "height": 810
+        },
+        "720p": {
+          "width": 720,
+          "height": 1080
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 1620
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 2160
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 3240
+        }
+      },
+      "3:1": {
+        "540p": {
+          "width": 1620,
+          "height": 540
+        },
+        "720p": {
+          "width": 2160,
+          "height": 720
+        },
+        "1080p": {
+          "width": 3240,
+          "height": 1080
+        },
+        "1440p (2K QHD)": {
+          "width": 4320,
+          "height": 1440
+        },
+        "2160p (4K UHD)": {
+          "width": 6480,
+          "height": 2160
+        }
+      },
+      "1:3": {
+        "540p": {
+          "width": 540,
+          "height": 1620
+        },
+        "720p": {
+          "width": 720,
+          "height": 2160
+        },
+        "1080p": {
+          "width": 1080,
+          "height": 3240
+        },
+        "1440p (2K QHD)": {
+          "width": 1440,
+          "height": 4320
+        },
+        "2160p (4K UHD)": {
+          "width": 2160,
+          "height": 6480
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/0c1d16a6-f6f6-41d0-a8c9-9c8976a5e500/public"
+  },
+  {
+    "id": "3f0fefdb-00d4-49ef-b980-f132a0d6fa60",
+    "name": "Ideogram V2",
+    "description": "Optimized for commercial and creative use",
+    "type": "image",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:10",
+      "10:16",
+      "3:2",
+      "2:3",
+      "3:1",
+      "1:3"
+    ],
+    "resolutions": [
+      "fixed"
+    ],
+    "durations": null,
+    "requires_start_frame": false,
+    "requires_end_frame": null,
+    "requires_audio_input": null,
+    "custom_resolution": false,
+    "price_details": {
+      "credit_cost": 14,
+      "unit_scale": 1,
+      "billing_unit": "generation"
+    },
+    "dimensions": {
+      "16:9": {
+        "fixed": {
+          "width": 1312,
+          "height": 736
+        }
+      },
+      "9:16": {
+        "fixed": {
+          "width": 736,
+          "height": 1312
+        }
+      },
+      "1:1": {
+        "fixed": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "4:3": {
+        "fixed": {
+          "width": 1152,
+          "height": 864
+        }
+      },
+      "3:4": {
+        "fixed": {
+          "width": 864,
+          "height": 1152
+        }
+      },
+      "16:10": {
+        "fixed": {
+          "width": 1280,
+          "height": 800
+        }
+      },
+      "10:16": {
+        "fixed": {
+          "width": 800,
+          "height": 1280
+        }
+      },
+      "3:1": {
+        "fixed": {
+          "width": 1536,
+          "height": 512
+        }
+      },
+      "1:3": {
+        "fixed": {
+          "width": 512,
+          "height": 1536
+        }
+      },
+      "3:2": {
+        "fixed": {
+          "width": 1248,
+          "height": 832
+        }
+      },
+      "2:3": {
+        "fixed": {
+          "width": 832,
+          "height": 1248
+        }
+      }
+    },
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/b2ebc8db-38f5-433c-9d3a-447ee4ca0400/public"
+  },
+  {
+    "id": "b1ee5a44-0f2a-4bba-93ce-ee7420bdb6c1",
+    "name": "Sora 2 Pro I2V",
+    "description": "OpenAI's latest video model",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "4000",
+      "8000",
+      "12000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 70,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/0d8e0656-eea1-42d5-3bf8-5d1cc71aa000/public"
+  },
+  {
+    "id": "6473f885-5f89-40f6-a26f-f3ad209ec59e",
+    "name": "Sora 2 Pro T2V",
+    "description": "OpenAI's latest video model",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "4000",
+      "8000",
+      "12000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 70,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/0d8e0656-eea1-42d5-3bf8-5d1cc71aa000/public"
+  },
+  {
+    "id": "0e451fde-9e6f-48e6-83a9-222f6cc05eba",
+    "name": "Kling 2.5 Turbo I2V",
+    "description": "Kling 2.5 Turbo I2V",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "resolutions": [
+      "1080p"
+    ],
+    "durations": [
+      "5000",
+      "10000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 10,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/98c62d94-c29d-4545-0911-9d8ff8712a00/public"
+  },
+  {
+    "id": "936003b7-9409-459f-b796-0086a43a4794",
+    "name": "Kling 2.5 Turbo T2V",
+    "description": "Kling 2.5 Turbo T2V",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "resolutions": [
+      "1080p"
+    ],
+    "durations": [
+      "5000",
+      "10000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 10,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/98c62d94-c29d-4545-0911-9d8ff8712a00/public"
+  },
+  {
+    "id": "e65552d6-f997-4f77-b830-4861170f432e",
+    "name": "Veo 3.1 Fast I2V",
+    "description": "The latest model from Google",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "8000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 20,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "ba9ae511-3d96-4049-a94f-70adf4bd85a8",
+    "name": "Veo 3.1 Fast T2V",
+    "description": "The latest model from Google",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "8000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 20,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "06507c27-b7bf-495c-9c76-cf83b39e492a",
+    "name": "Veo 3.1 I2V",
+    "description": "The latest model from Google",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "8000"
+    ],
+    "requires_start_frame": true,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 55,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  },
+  {
+    "id": "1efdb5b9-85fe-463b-82a9-694832b7ddd9",
+    "name": "Veo 3.1 T2V",
+    "description": "The latest model from Google",
+    "type": "video",
+    "aspect_ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "durations": [
+      "8000"
+    ],
+    "requires_start_frame": false,
+    "requires_end_frame": false,
+    "requires_audio_input": false,
+    "custom_resolution": null,
+    "price_details": {
+      "credit_cost": 55,
+      "unit_scale": 1,
+      "billing_unit": "second"
+    },
+    "dimensions": null,
+    "logo_url": "https://imagedelivery.net/yn_JX_LzJpQI9TTynGwR_Q/540424a3-155b-48f8-9c97-9aa346660900/public"
+  }
+]
